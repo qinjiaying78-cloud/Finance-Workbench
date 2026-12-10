@@ -3243,7 +3243,6 @@ input[type=file]::file-selector-button { border-radius:999px; border:1px solid v
       <div class="fw-more-panel" aria-label="更多操作">
         <button type="button" id="workbench-export" disabled>导出账套备份 (.json)</button>
         <button type="button" id="fw-restore">导入账套恢复</button>
-        <button type="button" id="fw-controls">账户权限</button>
         <p id="workbench-draft-status" class="fw-menu-status" role="status" aria-live="polite"></p>
         <div class="fw-more-danger">
           <button type="button" id="all-delete-log">删除记录</button>
@@ -3322,30 +3321,62 @@ input[type=file]::file-selector-button { border-radius:999px; border:1px solid v
       </svg>
     </div>
 
+    <section class="fw-onboard-strip" id="fw-onboard-strip" aria-label="常用财务动线">
+      <div class="fw-onboard-head">
+        <div class="fw-onboard-title">
+          <span class="fw-onboard-badge">快速上手</span>
+          <strong>常用财务动线 · 4 步走通日常做账</strong>
+          <span class="fw-onboard-sub">按「收付 → 制证 → 记账 → 报表」顺序直达核心页面</span>
+        </div>
+        <button type="button" class="fw-onboard-toggle" id="fw-onboard-toggle" aria-expanded="true">收起引导</button>
+      </div>
+      <div class="fw-onboard-steps" id="fw-onboard-steps">
+        <button type="button" class="fw-onboard-step" data-jump-tab="fund-bank">
+          <span class="fw-step-num">01</span>
+          <span class="fw-step-body"><b>记一笔收支</b><small>出纳收付登记</small></span>
+        </button>
+        <span class="fw-step-arrow" aria-hidden="true">→</span>
+        <button type="button" class="fw-onboard-step" data-jump-tab="gl-voucher">
+          <span class="fw-step-num">02</span>
+          <span class="fw-step-body"><b>录一张凭证</b><small>凭证录入与制单</small></span>
+        </button>
+        <span class="fw-step-arrow" aria-hidden="true">→</span>
+        <button type="button" class="fw-onboard-step" data-jump-tab="gl-query">
+          <span class="fw-step-num">03</span>
+          <span class="fw-step-body"><b>审核与记账</b><small>凭证审核入账</small></span>
+        </button>
+        <span class="fw-step-arrow" aria-hidden="true">→</span>
+        <button type="button" class="fw-onboard-step" data-jump-tab="fin-bs">
+          <span class="fw-step-num">04</span>
+          <span class="fw-step-body"><b>看三大报表</b><small>资产负债表 / 利润表</small></span>
+        </button>
+      </div>
+    </section>
+
     <div class="home-cards">
-      <div class="home-card" data-open-group="gl">
+      <div class="home-card" data-open-group="biz">
         <div class="home-card-content">
-          <h3 class="serif-title">总账管理</h3>
-          <p>从凭证录入与审核记账，到科目账簿查询和期末结账。</p>
-          <button type="button" class="btn-enter">进入总账管理 →</button>
+          <h3 class="serif-title">业务与购销存</h3>
+          <p>商品档案、商业报价单、采购库存、生产入库与仓管台账。</p>
+          <button type="button" class="btn-enter">进入业务与购销存 →</button>
         </div>
         <svg class="card-svg-bg" viewBox="0 0 120 100" fill="none" aria-hidden="true" focusable="false">
           <path d="M17 64C8 43 23 20 44 16c17-4 27 1 41 3 20 3 30 15 29 32-1 21-20 40-44 43-25 3-46-8-53-30Z" fill="var(--art)"/>
           <path d="M14 46v12m-6-6h12m83-34v13m-6-7h12" stroke="#fffaf3" stroke-width="2.4" stroke-linecap="round"/>
-          <g stroke="#59443b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M34 65V45m15 20V34m15 31V44m15 21V25" stroke="#fffaf3" stroke-width="10"/><path d="M29 73c18 2 40 3 63 0M29 39l22-16 13 11 24-16"/><circle cx="88" cy="18" r="4" fill="#fffaf3"/></g>
+          <g stroke="#59443b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="35" y="24" width="55" height="57" rx="11" transform="rotate(9 62 53)" fill="#fffaf3"/><path d="M44 42l28 5M42 54l20 4m-22 7 13 2m13 0 7 8 20-20"/></g>
         </svg>
       </div>
 
-      <div class="home-card" data-open-group="fund">
+      <div class="home-card" data-open-group="trade">
         <div class="home-card-content">
-          <h3 class="serif-title">出纳与资金</h3>
-          <p>日常收付、费用报销及借还款管理。</p>
-          <button type="button" class="btn-enter">进入出纳与资金 →</button>
+          <h3 class="serif-title">跨境与电商</h3>
+          <p>报关单证、国际运费分摊、电商平台结算与销项外贸发票。</p>
+          <button type="button" class="btn-enter">进入跨境与电商 →</button>
         </div>
         <svg class="card-svg-bg" viewBox="0 0 120 100" fill="none" aria-hidden="true" focusable="false">
           <path d="M17 64C8 43 23 20 44 16c17-4 27 1 41 3 20 3 30 15 29 32-1 21-20 40-44 43-25 3-46-8-53-30Z" fill="var(--art)"/>
           <path d="M14 46v12m-6-6h12m83-34v13m-6-7h12" stroke="#fffaf3" stroke-width="2.4" stroke-linecap="round"/>
-          <g stroke="#59443b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="51" cy="56" rx="27" ry="23" transform="rotate(-23 51 56)" fill="#fffaf3"/><path d="M45 59c3-10 13-11 18-5m-22 9 4-7m18-2-5 5M78 37c11 3 19 13 18 24-1 12-11 21-24 24"/><circle cx="88" cy="28" r="7" fill="#fff" stroke="none"/></g>
+          <g stroke="#59443b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="58" cy="52" r="24" fill="#fffaf3"/><ellipse cx="58" cy="52" rx="11" ry="24"/><path d="M35 52h46M39 40h38M39 64h38"/></g>
         </svg>
       </div>
 
@@ -3362,24 +3393,24 @@ input[type=file]::file-selector-button { border-radius:999px; border:1px solid v
         </svg>
       </div>
 
-      <div class="home-card" data-open-group="biz">
+      <div class="home-card" data-open-group="fund">
         <div class="home-card-content">
-          <h3 class="serif-title">供应链与薪酬</h3>
-          <p>采购库存、生产入库、销项发票与工资计提。</p>
-          <button type="button" class="btn-enter">进入供应链与薪酬 →</button>
+          <h3 class="serif-title">出纳与资金</h3>
+          <p>日常收付、银行流水对账、费用报销及员工借支与银行筹资。</p>
+          <button type="button" class="btn-enter">进入出纳与资金 →</button>
         </div>
         <svg class="card-svg-bg" viewBox="0 0 120 100" fill="none" aria-hidden="true" focusable="false">
           <path d="M17 64C8 43 23 20 44 16c17-4 27 1 41 3 20 3 30 15 29 32-1 21-20 40-44 43-25 3-46-8-53-30Z" fill="var(--art)"/>
           <path d="M14 46v12m-6-6h12m83-34v13m-6-7h12" stroke="#fffaf3" stroke-width="2.4" stroke-linecap="round"/>
-          <g stroke="#59443b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="35" y="24" width="55" height="57" rx="11" transform="rotate(9 62 53)" fill="#fffaf3"/><path d="M44 42l28 5M42 54l20 4m-22 7 13 2m13 0 7 8 20-20"/></g>
+          <g stroke="#59443b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="51" cy="56" rx="27" ry="23" transform="rotate(-23 51 56)" fill="#fffaf3"/><path d="M45 59c3-10 13-11 18-5m-22 9 4-7m18-2-5 5M78 37c11 3 19 13 18 24-1 12-11 21-24 24"/><circle cx="88" cy="28" r="7" fill="#fff" stroke="none"/></g>
         </svg>
       </div>
 
       <div class="home-card" data-open-group="fa">
         <div class="home-card-content">
-          <h3 class="serif-title">固定资产</h3>
-          <p>资产卡片与月度折旧计提。</p>
-          <button type="button" class="btn-enter">进入固定资产 →</button>
+          <h3 class="serif-title">资产与薪酬</h3>
+          <p>固定资产卡片、月度折旧、实物盘点与工资计提发放。</p>
+          <button type="button" class="btn-enter">进入资产与薪酬 →</button>
         </div>
         <svg class="card-svg-bg" viewBox="0 0 120 100" fill="none" aria-hidden="true" focusable="false">
           <path d="M17 64C8 43 23 20 44 16c17-4 27 1 41 3 20 3 30 15 29 32-1 21-20 40-44 43-25 3-46-8-53-30Z" fill="var(--art)"/>
@@ -3388,10 +3419,23 @@ input[type=file]::file-selector-button { border-radius:999px; border:1px solid v
         </svg>
       </div>
 
+      <div class="home-card" data-open-group="gl">
+        <div class="home-card-content">
+          <h3 class="serif-title">总账与结账</h3>
+          <p>凭证录入、审核记账、科目余额与明细账簿查询及期末结账。</p>
+          <button type="button" class="btn-enter">进入总账与结账 →</button>
+        </div>
+        <svg class="card-svg-bg" viewBox="0 0 120 100" fill="none" aria-hidden="true" focusable="false">
+          <path d="M17 64C8 43 23 20 44 16c17-4 27 1 41 3 20 3 30 15 29 32-1 21-20 40-44 43-25 3-46-8-53-30Z" fill="var(--art)"/>
+          <path d="M14 46v12m-6-6h12m83-34v13m-6-7h12" stroke="#fffaf3" stroke-width="2.4" stroke-linecap="round"/>
+          <g stroke="#59443b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M34 65V45m15 20V34m15 31V44m15 21V25" stroke="#fffaf3" stroke-width="10"/><path d="M29 73c18 2 40 3 63 0M29 39l22-16 13 11 24-16"/><circle cx="88" cy="18" r="4" fill="#fffaf3"/></g>
+        </svg>
+      </div>
+
       <div class="home-card" data-open-group="tax">
         <div class="home-card-content">
           <h3 class="serif-title">税务管理</h3>
-          <p>进项发票、税费测算、申报流程与征期提醒。</p>
+          <p>进项发票、进销项结转、税费测算、申报流程与征期提醒。</p>
           <button type="button" class="btn-enter">进入税务管理 →</button>
         </div>
         <svg class="card-svg-bg" viewBox="0 0 120 100" fill="none" aria-hidden="true" focusable="false">
@@ -3404,13 +3448,26 @@ input[type=file]::file-selector-button { border-radius:999px; border:1px solid v
       <div class="home-card" data-open-group="fin">
         <div class="home-card-content">
           <h3 class="serif-title">报表与内控审计</h3>
-          <p>三大财务报表、全面预算、审计整改与电子档案。</p>
+          <p>三大财务报表、全面预算、数据治理、审计整改与电子档案。</p>
           <button type="button" class="btn-enter">进入报表与审计 →</button>
         </div>
         <svg class="card-svg-bg" viewBox="0 0 120 100" fill="none" aria-hidden="true" focusable="false">
           <path d="M17 64C8 43 23 20 44 16c17-4 27 1 41 3 20 3 30 15 29 32-1 21-20 40-44 43-25 3-46-8-53-30Z" fill="var(--art)"/>
           <path d="M14 46v12m-6-6h12m83-34v13m-6-7h12" stroke="#fffaf3" stroke-width="2.4" stroke-linecap="round"/>
           <g stroke="#59443b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="28" y="30" width="63" height="46" rx="12" transform="rotate(-8 60 53)" fill="#fffaf3"/><path d="M30 39c10 7 23 15 32 18 10-5 19-15 25-22"/><circle cx="62" cy="56" r="7" fill="#e8a390"/></g>
+        </svg>
+      </div>
+
+      <div class="home-card" data-open-group="collab">
+        <div class="home-card-content">
+          <h3 class="serif-title">协作与系统同步</h3>
+          <p>多人协作总览、外部表格同步、三单核对预警、审计日志与权限。</p>
+          <button type="button" class="btn-enter">进入协作与同步 →</button>
+        </div>
+        <svg class="card-svg-bg" viewBox="0 0 120 100" fill="none" aria-hidden="true" focusable="false">
+          <path d="M17 64C8 43 23 20 44 16c17-4 27 1 41 3 20 3 30 15 29 32-1 21-20 40-44 43-25 3-46-8-53-30Z" fill="var(--art)"/>
+          <path d="M14 46v12m-6-6h12m83-34v13m-6-7h12" stroke="#fffaf3" stroke-width="2.4" stroke-linecap="round"/>
+          <g stroke="#59443b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="44" cy="44" r="10" fill="#fffaf3"/><circle cx="75" cy="42" r="8" fill="#fffaf3"/><path d="M29 72c2-11 9-16 18-16s16 5 18 16" fill="#fffaf3"/><path d="M62 70c2-8 7-12 14-12 7 0 12 4 14 12"/></g>
         </svg>
       </div>
     </div>
@@ -3640,11 +3697,11 @@ input[type=file]::file-selector-button { border-radius:999px; border:1px solid v
               </select>
             </label>
             <div class="cd-tpl-btns">
-              <button type="button" class="btn" id="cd-import-tpl">导入模板</button>
-              <button type="button" class="btn" id="cd-manage-tpl">管理模板</button>
+              <button type="button" class="btn cd-tpl-btn-import" id="cd-import-tpl">＋ 导入模板</button>
+              <button type="button" class="btn cd-tpl-btn-manage" id="cd-manage-tpl">管理模板</button>
             </div>
           </div>
-          <div class="cd-var-strip" id="cd-var-strip" aria-label="可用占位符变量">
+          <div class="cd-var-strip" id="cd-var-strip" aria-label="可用占位符变量" hidden>
             <span class="cd-var-strip-label">可用变量（点击复制）：</span>
             <div class="cd-var-chips" id="cd-var-chips"></div>
           </div>
@@ -6335,30 +6392,24 @@ input[type=file]::file-selector-button { border-radius:999px; border:1px solid v
 /* ================= 1. 左侧树形导航 + 多标签页工作区 ================= */
 const NAV_TREE = [
   {
-    id: 'gl',
+    id: 'biz',
     num: '1',
-    title: '总账管理',
+    title: '业务与购销存',
     children: [
-      { key: 'gl-voucher', label: '凭证录入与制单', moduleId: 'module-voucher', section: '日常处理' },
-      { key: 'gl-query', label: '凭证审核与记账', moduleId: 'module-accounting', section: '日常处理', accountingTab: 'pending' },
-      { key: 'gl-balance', label: '科目余额表', moduleId: 'module-drilldown', section: '账簿查询' },
-      { key: 'gl-detail', label: '三栏明细账', moduleId: 'module-gl-detail', section: '账簿查询' },
-      { key: 'gl-print', label: '账簿打印', moduleId: 'module-gl-print', section: '账簿查询' },
-      { key: 'fin-closing', label: '期末结转与结账', moduleId: 'module-cost', section: '期末处理' }
+      { key: 'biz-catalog', label: '产品档案（SPU / SKU）', moduleId: 'module-stock-catalog', section: '商品与报价' },
+      { key: 'biz-inventory', label: '采购库存与销售成本', moduleId: 'module-biz-inventory', section: '库存与生产' },
+      { key: 'biz-production', label: '生产领料与完工入库', moduleId: 'module-biz-production', section: '库存与生产' }
     ]
   },
   {
-    id: 'fund',
+    id: 'trade',
     num: '2',
-    title: '出纳与资金',
+    title: '跨境与电商',
     children: [
-      { key: 'fund-bank', label: '出纳收付登记', moduleId: 'module-cashier', section: '日常收付' },
-      { key: 'fund-expense', label: '费用报销与预算', moduleId: 'module-ops-expense', section: '日常收付' },
-      { key: 'fund-loan', label: '银行流水对账', moduleId: 'module-recon', section: '银行对账' },
-      { key: 'fund-ecom', label: '电商平台结算与资金中心', moduleId: 'module-ecom-center', section: '电商资金' },
-      { key: 'fund-internal', label: '内部户开立', moduleId: 'module-ops-internal', section: '借支与筹资' },
-      { key: 'fund-loans', label: '借还款台账', moduleId: 'module-ops-loans', section: '借支与筹资' },
-      { key: 'fund-financing', label: '筹资与借款台账', moduleId: 'module-financing', section: '借支与筹资' }
+      { key: 'biz-customs', label: '报关单证管理', moduleId: 'module-customs-center', section: '外贸单证与物流', badge: '跨境' },
+      { key: 'biz-freight', label: '国际运费拆分与分摊', moduleId: 'module-freight-allocation', section: '外贸单证与物流', badge: '跨境' },
+      { key: 'fund-ecom', label: '电商平台结算中心', moduleId: 'module-ecom-center', section: '电商资金与票据', badge: '跨境' },
+      { key: 'invoice', label: '销项与外贸发票', moduleId: 'module-invoice', section: '电商资金与票据' }
     ]
   },
   {
@@ -6374,70 +6425,83 @@ const NAV_TREE = [
     ]
   },
   {
-    id: 'biz',
+    id: 'fund',
     num: '4',
-    title: '供应链与薪酬',
+    title: '出纳与资金',
     children: [
-      { key: 'biz-customs', label: '报关单证管理', moduleId: 'module-customs-center', section: '发票与外贸' },
-      { key: 'biz-freight', label: '国际运费拆分与成本分摊', moduleId: 'module-freight-allocation', section: '发票与外贸' },
-      { key: 'biz-catalog', label: '产品档案（SPU / SKU）', moduleId: 'module-stock-catalog', section: '购销存业务' },
-      { key: 'biz-inventory', label: '采购库存与销售成本', moduleId: 'module-biz-inventory', section: '购销存业务' },
-      { key: 'biz-production', label: '生产领料与完工入库', moduleId: 'module-biz-production', section: '购销存业务' },
-      { key: 'invoice', label: '发票管理（销项 / 外贸）', moduleId: 'module-invoice', section: '发票与薪酬' },
-      { key: 'biz-payroll', label: '工资计提与发放', moduleId: 'module-biz-payroll', section: '发票与薪酬' }
+      { key: 'fund-bank', label: '出纳收付登记', moduleId: 'module-cashier', section: '日常收付' },
+      { key: 'fund-loan', label: '银行流水对账', moduleId: 'module-recon', section: '日常收付' },
+      { key: 'fund-expense', label: '费用报销与预算', moduleId: 'module-ops-expense', section: '报销与借支' },
+      { key: 'fund-internal', label: '内部户开立', moduleId: 'module-ops-internal', section: '借支与筹资' },
+      { key: 'fund-loans', label: '员工借支与还款', moduleId: 'module-ops-loans', section: '借支与筹资' },
+      { key: 'fund-financing', label: '银行借款与筹资', moduleId: 'module-financing', section: '借支与筹资' }
     ]
   },
   {
     id: 'fa',
     num: '5',
-    title: '固定资产',
+    title: '资产与薪酬',
     children: [
-      { key: 'fa-card', label: '资产卡片管理', moduleId: 'module-ops-assets' },
-      { key: 'fa-depr', label: '月度折旧计提', moduleId: 'module-ops-depr' },
-      { key: 'fa-count', label: '资产盘点', moduleId: 'module-ops-count' }
+      { key: 'fa-card', label: '资产卡片管理', moduleId: 'module-ops-assets', section: '固定资产' },
+      { key: 'fa-depr', label: '月度折旧计提', moduleId: 'module-ops-depr', section: '固定资产' },
+      { key: 'fa-count', label: '资产盘点', moduleId: 'module-ops-count', section: '固定资产' },
+      { key: 'biz-payroll', label: '工资计提与发放', moduleId: 'module-biz-payroll', section: '薪酬管理' }
+    ]
+  },
+  {
+    id: 'gl',
+    num: '6',
+    title: '总账与结账',
+    children: [
+      { key: 'gl-voucher', label: '凭证录入与制单', moduleId: 'module-voucher', section: '凭证与科目' },
+      { key: 'gl-query', label: '凭证审核与记账', moduleId: 'module-accounting', section: '凭证与科目', accountingTab: 'pending' },
+      { key: 'gl-balance', label: '科目余额表', moduleId: 'module-drilldown', section: '账簿与结账' },
+      { key: 'gl-detail', label: '三栏明细账', moduleId: 'module-gl-detail', section: '账簿与结账' },
+      { key: 'gl-print', label: '账簿打印', moduleId: 'module-gl-print', section: '账簿与结账' },
+      { key: 'fin-closing', label: '期末结转与结账', moduleId: 'module-cost', section: '账簿与结账' }
     ]
   },
   {
     id: 'tax',
-    num: '6',
+    num: '7',
     title: '税务管理',
     children: [
       { key: 'tax-input-inv', label: '进项发票管理', moduleId: 'module-tax-input', section: '发票与算税' },
       { key: 'tax-overview', label: '税务总览仪表盘', moduleId: 'module-tax5-overview', section: '发票与算税' },
       { key: 'tax-calc', label: '七大税种实时计算器', moduleId: 'module-tax5-calculator', section: '发票与算税' },
       { key: 'tax-burden', label: '税负率测算与行业预警', moduleId: 'module-tax5-burden', section: '发票与算税' },
-      { key: 'tax-wizard', label: '八大业务申报流程向导', moduleId: 'module-tax5-guide', section: '申报与风控' },
-      { key: 'tax-calendar', label: '申报日历与征期提醒', moduleId: 'module-tax5-calendar', section: '申报与风控' },
-      { key: 'tax-history', label: '历史记录、对比与设置', moduleId: 'module-tax5-history', section: '申报与风控' }
+      { key: 'tax-wizard', label: '八大业务申报流程向导', moduleId: 'module-tax5-guide', section: '申报与归档' },
+      { key: 'tax-calendar', label: '申报日历与征期提醒', moduleId: 'module-tax5-calendar', section: '申报与归档' },
+      { key: 'tax-history', label: '历史记录、对比与设置', moduleId: 'module-tax5-history', section: '申报与归档' }
     ]
   },
   {
     id: 'fin',
-    num: '7',
+    num: '8',
     title: '报表与内控审计',
     children: [
-      { key: 'fin-bs', label: '资产负债表', moduleId: 'module-standard-bs', section: '三大财务报表' },
-      { key: 'fin-pl', label: '利润表', moduleId: 'module-standard-pl', section: '三大财务报表' },
-      { key: 'fin-cf', label: '现金流量表', moduleId: 'module-standard-cf', section: '三大财务报表' },
-      { key: 'fin-analysis', label: '财务健康度与成本分析', moduleId: 'module-fin-analysis', section: '分析与预算' },
-      { key: 'fin-budget', label: '全面预算与执行控制', moduleId: 'module-fin-budget', section: '分析与预算' },
-      { key: 'fund-governance', label: '财务数据治理与智能对账中心', moduleId: 'module-data-governance', section: '审计与归档' },
-      { key: 'gl-risk-audit', label: '期末风险扫描与审计底稿', moduleId: 'module-risk-audit', section: '审计与归档' },
-      { key: 'gl-remediation', label: '审计整改与内控管理', moduleId: 'module-audit-remediation', section: '审计与归档' },
-      { key: 'fin-archive', label: '电子会计档案', moduleId: 'module-ops-archive', section: '审计与归档' }
+      { key: 'fin-bs', label: '资产负债表', moduleId: 'module-standard-bs', section: '财务报表与分析' },
+      { key: 'fin-pl', label: '利润表', moduleId: 'module-standard-pl', section: '财务报表与分析' },
+      { key: 'fin-cf', label: '现金流量表', moduleId: 'module-standard-cf', section: '财务报表与分析' },
+      { key: 'fin-analysis', label: '财务健康度与成本分析', moduleId: 'module-fin-analysis', section: '财务报表与分析' },
+      { key: 'fin-budget', label: '全面预算与执行控制', moduleId: 'module-fin-budget', section: '财务报表与分析' },
+      { key: 'fund-governance', label: '数据治理与智能对账', moduleId: 'module-data-governance', section: '内控审计与档案' },
+      { key: 'gl-risk-audit', label: '期末风险扫描与审计底稿', moduleId: 'module-risk-audit', section: '内控审计与档案' },
+      { key: 'gl-remediation', label: '审计整改与内控管理', moduleId: 'module-audit-remediation', section: '内控审计与档案' },
+      { key: 'fin-archive', label: '电子会计档案', moduleId: 'module-ops-archive', section: '内控审计与档案' }
     ]
   }
 ];
 
 /* Removed from sidebar only: retain deep links, existing Tab selectors and old shortcuts. */
 const EXTRA_TABS = {
-  'fin-summary': {key:'fin-summary',label:'科目汇总表',moduleId:'module-accounting',accountingTab:'summary',groupTitle:'总账管理'},
-  'fin-ledger': {key:'fin-ledger',label:'总账查询',moduleId:'module-accounting',accountingTab:'ledger',groupTitle:'总账管理'},
-  'fin-trial': {key:'fin-trial',label:'试算平衡表',moduleId:'module-accounting',accountingTab:'trial',groupTitle:'总账管理'},
-  'gl-review': {key:'gl-review',label:'凭证审核与汇总',moduleId:'module-voucher',groupTitle:'总账管理'},
+  'fin-summary': {key:'fin-summary',label:'科目汇总表',moduleId:'module-accounting',accountingTab:'summary',groupTitle:'总账与结账'},
+  'fin-ledger': {key:'fin-ledger',label:'总账查询',moduleId:'module-accounting',accountingTab:'ledger',groupTitle:'总账与结账'},
+  'fin-trial': {key:'fin-trial',label:'试算平衡表',moduleId:'module-accounting',accountingTab:'trial',groupTitle:'总账与结账'},
+  'gl-review': {key:'gl-review',label:'凭证审核与汇总',moduleId:'module-voucher',groupTitle:'总账与结账'},
   'tax-workpapers': {key:'tax-workpapers',label:'原税务底稿和申报归档',moduleId:'module-tax',groupTitle:'税务管理'},
   'home': {key:'home',label:'工作台首页',moduleId:'module-home',pinned:true},
-  'recon': {key:'recon',label:'数据对账',moduleId:'module-recon',groupTitle:'业务助手'}
+  'recon': {key:'recon',label:'数据对账',moduleId:'module-recon',groupTitle:'出纳与资金'}
 };
 
 
@@ -6503,7 +6567,10 @@ function renderSidebarTree() {
       itemBtn.type = 'button';
       itemBtn.className = 'tree-item-btn';
       itemBtn.dataset.tabKey = item.key;
-      itemBtn.innerHTML = `<span>${escapeHtml(item.label)}</span>` + (item.placeholder ? '<span class="tree-item-tag">待建</span>' : '');
+      const isCollabBadge = group.id !== 'collab' && (item.key.startsWith('collab-') || item.key === 'tax-vat-close');
+      const isTradeBadge = item.badge === '跨境' || ['biz-customs','biz-freight','fund-ecom'].includes(item.key);
+      const badgeHtml = isCollabBadge ? '<span class="fw-nav-badge is-collab" title="多人协作 / 审批扩展模块">协作</span>' : (isTradeBadge ? '<span class="fw-nav-badge is-trade" title="跨境与外贸专项">跨境</span>' : '');
+      itemBtn.innerHTML = `<span class="fw-nav-label">${escapeHtml(item.label)}</span>` + badgeHtml + (item.placeholder ? '<span class="tree-item-tag">待建</span>' : '');
       itemBtn.addEventListener('click', () => {
         openWorkspaceTab(item.key);
         closeMobileSidebar();
@@ -16525,7 +16592,7 @@ function fwFxDialog(){
 }
 
 function fwInitAdvanced(){
- onAction('fw-controls',()=>fwControlDialog());
+ if(byId('fw-controls'))onAction('fw-controls',()=>fwControlDialog());
  onAction('fw-setup-book',()=>{byId('suite-book-dialog').close();return fwWizardDialog();});
  onAction('fw-stock-returns',fwShowReturns);
  onAction('fw-fx-revaluation',fwFxDialog);
@@ -18237,6 +18304,55 @@ function initFinanceDataGovernance(){
 .fw-smart h1{font-size:28px;margin:0 0 6px}.fw-smart h2{font-size:21px;margin:0 0 12px}.fw-smart h3{font-size:16px;margin:12px 0 8px}
 .fw-smart .st-head{margin-bottom:24px}.fw-smart .st-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}.fw-smart .st-stack{display:grid;gap:16px;min-width:0}.fw-smart .st-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:0 4px 24px rgba(0,0,0,.035);min-width:0}.fw-smart .st-actions,.fw-smart-dialog .st-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.fw-smart .st-actions .btn,.fw-smart-dialog .btn{padding:8px 13px;font-size:13px}.fw-smart .st-label,.fw-smart-dialog .st-label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--text-main);min-width:0}.fw-smart .st-fields,.fw-smart-dialog .st-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fw-smart .st-wide,.fw-smart-dialog .st-wide{grid-column:1/-1}.fw-smart input:not([type=checkbox]),.fw-smart select,.fw-smart textarea,.fw-smart-dialog input{min-width:0;width:100%;padding:9px 11px;border-radius:var(--radius-md);font:inherit;font-size:13px;box-sizing:border-box}.fw-smart textarea{min-height:105px;resize:vertical}.fw-smart .st-short{min-height:66px}.fw-smart .st-note,.fw-smart-dialog .st-note{font-size:12px;color:var(--text-muted);margin:8px 0;line-height:1.7;overflow-wrap:anywhere}.fw-smart .st-status,.fw-smart-dialog .st-status{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:20px;margin-top:10px}.fw-smart .st-status[data-error=true],.fw-smart-dialog .st-status[data-error=true]{color:var(--diff)}.fw-smart .st-empty{padding:22px 12px;text-align:center;background:var(--bg);border:1px dashed var(--border);border-radius:var(--radius-md);color:var(--text-muted);font-size:13px}.fw-smart details{margin-top:14px;border-top:1px solid var(--border);padding-top:12px}.fw-smart summary{cursor:pointer;font-weight:600;font-size:14px}.fw-smart .st-record{padding:12px 0;border-bottom:1px solid var(--border);overflow-wrap:anywhere}.fw-smart .st-record:last-child{border-bottom:0}.fw-smart .st-check{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-muted);margin:9px 0}.fw-smart .st-check input{width:auto;accent-color:var(--primary)}.fw-smart .st-invalid{border:1.5px solid var(--bank-only,var(--primary))!important;background:var(--bank-only-bg,var(--input-bg))!important}.fw-smart .st-danger{color:var(--diff)}.fw-smart .st-table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius-md);margin-top:12px}.fw-smart table{width:100%;border-collapse:collapse;font-size:13px}.fw-smart th,.fw-smart td{padding:8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}.fw-smart th{background:var(--surface);white-space:nowrap;font-weight:600}.fw-smart td input{min-width:64px!important;padding:7px!important}.fw-smart td:first-child input{min-width:140px!important}.fw-smart td .btn{padding:5px 9px;white-space:nowrap;font-size:12px}.fw-smart .st-money{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}.fw-smart .st-quote-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}.fw-smart .st-total{margin:16px 0 12px;display:grid;gap:8px;justify-content:end;text-align:right;font-variant-numeric:tabular-nums}.fw-smart .st-total strong{font-size:22px;color:var(--primary)}.fw-smart .st-quote-title{text-align:center;padding:10px 0 18px;border-bottom:1px solid var(--border);margin-bottom:18px}.fw-smart-dialog{width:min(560px,calc(100vw - 28px));max-height:88dvh;overflow:auto;margin:auto;padding:24px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);color:var(--text-main);box-shadow:0 20px 48px rgba(0,0,0,.14);font-family:var(--font-sans)}.fw-smart-dialog::backdrop{background:rgba(0,0,0,.35)}.fw-smart-dialog h2{margin-bottom:12px}.fw-smart-dialog .st-fields{grid-template-columns:1fr}.fw-smart .st-scroll{max-height:340px;overflow:auto}.fw-smart .st-form-editor{display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,.7fr);gap:8px}.fw-smart .st-form-editor .st-wide{grid-column:1/-1}.fw-smart .st-form-editor .st-actions{margin-top:0}.fw-smart .st-quote-meta{margin-bottom:12px}
 @media(max-width:1100px){.fw-smart .st-grid{grid-template-columns:1fr}}@media(max-width:600px){.fw-smart .st-card{padding:14px}.fw-smart .st-fields{grid-template-columns:1fr}.fw-smart h1{font-size:24px}.fw-smart .st-actions .btn{min-height:38px}}
+/* 商业报价单：左填右看双栏布局与右侧实时 A4 预览（与导出样式 1:1 一致） */
+#module-smart-quote .quote-split-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:22px;align-items:start;margin-top:12px}
+#module-smart-quote .quote-form-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+#module-smart-quote .quote-preview-col{position:sticky;top:16px;min-width:0;background:#F5F2EA;border:1px solid #E6E0D3;border-radius:14px;padding:14px 16px 18px}
+#module-smart-quote .quote-preview-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #E6E0D3}
+#module-smart-quote .quote-preview-label{font-size:13px;font-weight:600;color:#3D3630}
+#module-smart-quote .quote-preview-wrap{overflow-x:auto}
+#quote-preview-sheet{padding:26px 28px;min-height:760px}
+@media(max-width:1180px){#module-smart-quote .quote-split-layout{grid-template-columns:1fr}#module-smart-quote .quote-preview-col{position:static}}
+/* 商业报价单黑白极简 A4 版式（屏幕预览与 PDF 打印共用） */
+.st-quote-doc{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-size:12px;line-height:1.45;color:#000;background:#fff;box-sizing:border-box}
+.st-quote-doc *{box-sizing:border-box;color:#000;background:transparent;box-shadow:none;text-shadow:none}
+.st-quote-doc h1,.st-quote-doc h2{font-family:inherit;font-weight:700;letter-spacing:0;margin:0}
+.st-quote-doc p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.48;margin:3px 0;color:#111}
+.st-quote-doc .st-p-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;border-bottom:2px solid #000;padding:0 0 12px;break-inside:avoid}
+.st-quote-doc .st-p-brand{min-width:0;max-width:58%}
+.st-quote-doc .st-p-company{font-size:17px;font-weight:700;margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.st-quote-doc .st-p-heading{text-align:right;flex:none}
+.st-quote-doc .st-p-heading h1{font-size:28px;line-height:1.12;text-align:right;letter-spacing:1px;font-weight:700}
+.st-quote-doc .st-p-heading .st-p-cn{font-size:16px;font-weight:500;margin-top:4px}
+.st-quote-doc .st-p-label{font-size:11px;font-weight:700;line-height:1.35;color:#000}
+.st-quote-doc .st-p-en{display:block;font-size:9.5px;font-weight:400;line-height:1.3;margin-top:2px;color:#222}
+.st-quote-doc .st-p-meta{display:grid;grid-template-columns:1.65fr 1fr 1fr .65fr;gap:10px;padding:12px 0;border-bottom:1px solid #999;break-inside:avoid}
+.st-quote-doc .st-p-value{font-size:12px;font-weight:500;margin-top:5px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.st-quote-doc .st-p-parties{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:16px 0;break-inside:avoid}
+.st-quote-doc .st-p-parties h2{font-size:15px;font-weight:700;margin:5px 0 12px;white-space:pre-wrap}
+.st-quote-doc .st-p-section{display:flex;gap:10px;align-items:baseline;margin:8px 0;break-after:avoid}
+.st-quote-doc .st-p-section h2{font-size:14px;font-weight:700}
+.st-quote-doc .st-p-section span{font-size:10.5px;color:#222;letter-spacing:.3px}
+.st-quote-doc table{width:100%;table-layout:fixed;font-size:10.5px;margin:0 0 12px;border-collapse:collapse;border-top:1.5px solid #000;border-bottom:1.5px solid #000}
+.st-quote-doc th,.st-quote-doc td{border:0;border-bottom:1px solid #bbb;padding:7px 3px;text-align:right;vertical-align:top;font-variant-numeric:tabular-nums;white-space:pre-wrap;overflow-wrap:anywhere;background:transparent}
+.st-quote-doc th{font-size:10.5px;line-height:1.3;font-weight:700;border-bottom:1px solid #000;vertical-align:bottom}
+.st-quote-doc th .st-p-en{font-size:8.5px;line-height:1.2}
+.st-quote-doc tbody tr:last-child td{border-bottom:0}
+.st-quote-doc :is(th,td):nth-child(1){text-align:center}
+.st-quote-doc :is(th,td):nth-child(2),.st-quote-doc :is(th,td):nth-child(3){text-align:left}
+.st-quote-doc td:last-child{font-weight:700}
+.st-quote-doc td.st-p-empty-cell{text-align:center!important;color:#666!important;padding:14px 6px!important;font-weight:400!important}
+.st-quote-doc .st-p-summary{display:grid;grid-template-columns:1fr 1.12fr;gap:22px;align-items:start;break-inside:avoid;margin:14px 0 22px}
+.st-quote-doc .st-p-summary-note p{font-size:10.5px;color:#333;margin:4px 0}
+.st-quote-doc .st-p-total-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:6px 0;border-bottom:1px solid #bbb;font-size:11px}
+.st-quote-doc .st-p-total-row strong{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.st-quote-doc .st-p-grand{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:2px solid #000;border-bottom:1px solid #000;padding:10px 0;margin-top:6px}
+.st-quote-doc .st-p-grand strong{font-size:19px;line-height:1.25;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere;white-space:nowrap}
+.st-quote-doc .st-p-terms{border-top:1px solid #000;padding-top:12px;break-inside:avoid}
+.st-quote-doc .st-p-terms h2{font-size:14px;font-weight:700}
+.st-quote-doc .st-p-term-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:10px}
+.st-quote-doc .st-p-term-grid p{font-size:11px;color:#222;margin-top:4px}
+.st-quote-doc .st-p-footer{border-top:1px solid #aaa;margin-top:24px;padding-top:7px;display:flex;justify-content:space-between;gap:10px;font-size:10px;color:#333;break-inside:avoid}
 #fw-smart-print-root{display:none}
 @media print{body.fw-smart-print{display:block!important;min-height:0!important;margin:0!important;padding:0!important;background:white!important}body.fw-smart-print>*{display:none!important}body.fw-smart-print>#fw-smart-print-root{display:block!important;position:static!important;visibility:visible!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;color:#222!important;background:white!important;font:11pt/1.5 var(--font-sans)}#fw-smart-print-root *{visibility:visible!important;overflow-wrap:anywhere}#fw-smart-print-root h1{text-align:center;font-size:23pt;margin:0 0 18px}#fw-smart-print-root h2{font-size:13pt;margin:12px 0 5px}#fw-smart-print-root p{color:#222!important;white-space:pre-wrap;margin:3px 0}#fw-smart-print-root table{width:100%!important;min-width:0!important;border-collapse:collapse!important;table-layout:auto;font-size:9pt;margin:14px 0}#fw-smart-print-root th,#fw-smart-print-root td{border:1px solid #bbb!important;padding:5px!important;text-align:left;white-space:normal!important}#fw-smart-print-root thead{display:table-header-group}#fw-smart-print-root tr{break-inside:avoid}#fw-smart-print-root .st-print-totals{text-align:right;break-inside:avoid}#fw-smart-print-root .st-print-terms{break-inside:avoid}}
 @media print{
@@ -18313,40 +18429,57 @@ function validLine(r){return !!(r.name.trim()&&r.unit.trim()&&calc(r).total!==nu
 function validQuote(q){if(!q.number.trim()||!validDate(q.date)||!validDate(q.validUntil)||q.validUntil<q.date||!/^\s*[A-Z]{3}\s*$/.test(q.currency)||!q.customer.trim())throw Error('请填写报价编号、客户、有效日期及三位大写币种代码。有效期不能早于报价日期。');if(!q.items.length)throw Error('请至少添加一条明细。');const bad=q.items.findIndex(r=>!validLine(r));if(bad>=0)throw Error('请补充或修正第 '+(bad+1)+' 行：名称、单位、正数数量、非负单价及 0–100% 的折扣/税率。');}
 function quoteRows(q){return q.items.map((r,i)=>{const c=calc(r);return [i+1,...itemKeys.map(k=>r[k]),money(c.base),money(c.tax),money(c.total)];});}
 function quotationText(q){const t=totals(q.items);return ['商业报价单 / QUOTATION',...metaDefs.map(([k,label])=>label.replace(' *','')+'：'+(q[k]||'待确认 / To be agreed')),'', ['序号 / No.',...itemLabels,'税前小计 / Net Amount','税额 / Tax','含税小计 / Gross Amount'].join('\t'),...quoteRows(q).map(r=>r.join('\t')),'','税前小计 / Subtotal：'+q.currency+' '+money(t.base),'税额合计 / Total Tax：'+q.currency+' '+money(t.tax),'含税总价 / Total incl. Tax：'+q.currency+' '+money(t.total)].join('\n');}
-function printQuote(q){
- validQuote(q);document.getElementById('fw-smart-print-root')?.remove();const p=el('article');p.id='fw-smart-print-root';
+function buildQuoteDoc(q){
+ const p=el('article',null,'st-quote-doc');
+ const cur=(q.currency||'CNY').trim()||'CNY';
+ const showVal=v=>String(v??'').trim()||'—';
  const bilingual=(cn,en,cls='st-p-label',tag='div')=>{const n=el(tag,cn,cls);n.append(el('span',en,'st-p-en'));return n;};
- const hero=el('header',null,'st-p-hero'),brand=el('div',null,'st-p-brand');brand.append(bilingual('报价方','SUPPLIER'),el('div',q.seller||'—','st-p-company'));const title=el('div',null,'st-p-heading');title.append(el('h1','QUOTATION'),el('div','商业报价单','st-p-cn'));hero.append(brand,title);p.append(hero);
- const info=el('section',null,'st-p-meta');for(const [k,cn,en] of [['number','报价编号','Quotation No.'],['date','报价日期','Issue Date'],['validUntil','有效期至','Valid Until'],['currency','币种','Currency']]){const cell=el('div');cell.append(bilingual(cn,en),el('div',q[k],'st-p-value'));info.append(cell);}p.append(info);
- const parties=el('section',null,'st-p-parties'),client=el('div'),project=el('div');client.append(bilingual('客户名称','PREPARED FOR'),el('h2',q.customer),bilingual('联系方式 / 地址','Contact / Address'),el('p',q.contact||'—'));project.append(bilingual('项目 / 需求说明','PROJECT / SCOPE'),el('p',q.project||'—'));parties.append(client,project);p.append(parties);
- const sec=el('div',null,'st-p-section');sec.append(el('h2','报价明细'),el('span','ITEMIZED PRICING'));p.append(sec);const tb=el('table'),cols=el('colgroup');for(const w of [4,21,7,7,11,7,7,12,10,14]){const c=el('col');c.style.width=w+'%';cols.append(c);}tb.append(cols);const head=tb.createTHead().insertRow();for(const [cn,en] of [['序号','No.'],['商品 / 服务','Description'],['单位','Unit'],['数量','Qty'],['税前单价','Unit Price'],['折扣 %','Disc. %'],['税率 %','Tax %'],['税前小计','Net Amount'],['税额','Tax'],['含税小计','Gross Amount']])head.append(bilingual(cn,en,'','th'));const body=tb.createTBody();quoteRows(q).forEach(r=>row(body,r));p.append(tb);
- const t=totals(q.items),sum=el('section',null,'st-p-summary'),left=el('div',null,'st-p-summary-note'),right=el('div',null,'st-p-totals');left.append(bilingual('计价说明','PRICING NOTES'),el('p','所有金额以 '+q.currency+' 计价。税额按明细行计算。'),el('p','All amounts in '+q.currency+'. Tax is calculated per line.'));for(const [cn,en,v] of [['税前小计','Subtotal (excl. tax)',t.base],['税额合计','Total Tax',t.tax]]){const r=el('div',null,'st-p-total-row');r.append(bilingual(cn,en),el('strong',q.currency+' '+money(v)));right.append(r);}const grand=el('div',null,'st-p-grand');grand.append(bilingual('含税总价','TOTAL (INCL. TAX)'),el('strong',q.currency+' '+money(t.total)));right.append(grand);sum.append(left,right);p.append(sum);
- const terms=el('section',null,'st-p-terms');terms.append(bilingual('付款与交付条款','TERMS & CONDITIONS','','h2'));const termGrid=el('div',null,'st-p-term-grid');for(const [cn,en,v] of [['付款方式','Payment Terms',q.payment],['交付安排','Delivery Terms',q.delivery]]){const cell=el('div');cell.append(bilingual(cn,en),el('p',v||'待双方确认 / To be agreed'));termGrid.append(cell);}terms.append(termGrid);p.append(terms);const footer=el('footer',null,'st-p-footer');footer.append(el('span',q.seller||'商业报价单 / QUOTATION'),el('span',q.number));p.append(footer);
+ const hero=el('header',null,'st-p-hero'),brand=el('div',null,'st-p-brand');brand.append(bilingual('报价方','SUPPLIER'),el('div',showVal(q.seller),'st-p-company'));const title=el('div',null,'st-p-heading');title.append(el('h1','QUOTATION'),el('div','商业报价单','st-p-cn'));hero.append(brand,title);p.append(hero);
+ const info=el('section',null,'st-p-meta');for(const [k,cn,en] of [['number','报价编号','Quotation No.'],['date','报价日期','Issue Date'],['validUntil','有效期至','Valid Until'],['currency','币种','Currency']]){const cell=el('div');cell.append(bilingual(cn,en),el('div',k==='currency'?cur:showVal(q[k]),'st-p-value'));info.append(cell);}p.append(info);
+ const parties=el('section',null,'st-p-parties'),client=el('div'),project=el('div');client.append(bilingual('客户名称','PREPARED FOR'),el('h2',showVal(q.customer)),bilingual('联系方式 / 地址','Contact / Address'),el('p',showVal(q.contact)));project.append(bilingual('项目 / 需求说明','PROJECT / SCOPE'),el('p',showVal(q.project)));parties.append(client,project);p.append(parties);
+ const sec=el('div',null,'st-p-section');sec.append(el('h2','报价明细'),el('span','ITEMIZED PRICING'));p.append(sec);const tb=el('table'),cols=el('colgroup');for(const w of [5,20,7,7,11,7,7,12,10,14]){const c=el('col');c.style.width=w+'%';cols.append(c);}tb.append(cols);const head=tb.createTHead().insertRow();for(const [cn,en] of [['序号','No.'],['商品 / 服务','Description'],['单位','Unit'],['数量','Qty'],['税前单价','Unit Price'],['折扣 %','Disc. %'],['税率 %','Tax %'],['税前小计','Net Amount'],['税额','Tax'],['含税小计','Gross Amount']])head.append(bilingual(cn,en,'','th'));const body=tb.createTBody();
+ if(!q.items||!q.items.length){const tr=body.insertRow(),td=tr.insertCell();td.colSpan=10;td.className='st-p-empty-cell';td.textContent='暂无报价明细 · 请在左侧添加商品或服务行';}
+ else{quoteRows(q).forEach(r=>row(body,r.map((v,idx)=>idx===0?v:(String(v??'').trim()===''?'—':v))));}
+ p.append(tb);
+ const t=totals(q.items||[]),sum=el('section',null,'st-p-summary'),left=el('div',null,'st-p-summary-note'),right=el('div',null,'st-p-totals');left.append(bilingual('计价说明','PRICING NOTES'),el('p','所有金额以 '+cur+' 计价。税额按明细行计算。'),el('p','All amounts in '+cur+'. Tax is calculated per line.'));for(const [cn,en,v] of [['税前小计','Subtotal (excl. tax)',t.base],['税额合计','Total Tax',t.tax]]){const r=el('div',null,'st-p-total-row');r.append(bilingual(cn,en),el('strong',cur+' '+money(v)));right.append(r);}const grand=el('div',null,'st-p-grand');grand.append(bilingual('含税总价','TOTAL (INCL. TAX)'),el('strong',cur+' '+money(t.total)));right.append(grand);sum.append(left,right);p.append(sum);
+ const terms=el('section',null,'st-p-terms');terms.append(bilingual('付款与交付条款','TERMS & CONDITIONS','','h2'));const termGrid=el('div',null,'st-p-term-grid');for(const [cn,en,v] of [['付款方式','Payment Terms',q.payment],['交付安排','Delivery Terms',q.delivery]]){const cell=el('div');cell.append(bilingual(cn,en),el('p',String(v??'').trim()||'待双方确认 / To be agreed'));termGrid.append(cell);}terms.append(termGrid);p.append(terms);
+ const footer=el('footer',null,'st-p-footer');footer.append(el('span',String(q.seller??'').trim()||'商业报价单 / QUOTATION'),el('span',showVal(q.number)));p.append(footer);
+ return p;
+}
+function printQuote(q){
+ validQuote(q);document.getElementById('fw-smart-print-root')?.remove();const p=buildQuoteDoc(q);p.id='fw-smart-print-root';
  document.body.append(p);document.body.classList.add('fw-smart-print');const cleanup=()=>{document.body.classList.remove('fw-smart-print');p.remove();window.removeEventListener('afterprint',cleanup);};window.addEventListener('afterprint',cleanup);try{window.print();}catch(e){cleanup();throw e;}
 }
-function quotePage(root){root.replaceChildren();const head=el('header',null,'st-head');head.append(el('h1','商业报价单'),el('p','手动填写客户、商品、数量、税前单价、折扣和税率。金额实时计算，核对后保存或导出专业 PDF。'));root.append(head);const msg=statusNode(root),layout=el('div',null,'st-quote-grid');root.append(layout);let q=newQuote(),history=read('quotes',[]);q.items.push(blankLine());
-const top=card(layout,'报价单管理');note(top,'所有明细价格由你填写，不调用 AI、不自动匹配价格库。打印请选择 A4，关闭浏览器的“页眉和页脚”；黑白版式无需启用背景图形。');const topBar=actions(top);button(topBar,'新建空白报价单',()=>{if(q.items.length&&!confirm('清空当前编辑内容并新建报价单？已保存历史不受影响。'))return;q=newQuote();q.items.push(blankLine());drawQuote();status(msg,'已新建空白报价单。');},msg);
-const sheet=card(layout),title=el('div',null,'st-quote-title');title.append(el('h2','商业报价单'),el('p','QUOTATION'));sheet.append(title);const meta=fields(sheet);meta.classList.add('st-quote-meta');const lines=el('div');sheet.append(lines);const lineBar=actions(sheet);const summary=el('div',null,'st-total');sheet.append(summary);const terms=fields(sheet),outputBar=actions(sheet);button(lineBar,'+ 手动添加明细',()=>{q.items.push(blankLine());drawLines();},msg);
-function drawQuote(){meta.replaceChildren();terms.replaceChildren();for(const [k,l,type] of metaDefs){const target=['payment','delivery'].includes(k)?terms:meta,n=field(target,l,type,q[k],type==='textarea');n.oninput=()=>{q[k]=n.value;if(k==='currency')updateTotals();};}drawLines();}
-function updateTotals(){const t=totals(q.items);summary.replaceChildren(el('span','税前小计 / Subtotal：'+q.currency+' '+money(t.base)),el('span','税额合计 / Total Tax：'+q.currency+' '+money(t.tax)),el('strong','含税总价 / Total incl. Tax：'+q.currency+' '+money(t.total)));}
+function quotePage(root){root.replaceChildren();const head=el('header',null,'st-head');head.append(el('h1','商业报价单'),el('p','QUOTATION · 左侧填写客户与商品明细，右侧实时生成标准 A4 商业报价单预览（表格与金额随输入即时联动），导出 PDF 与预览 1:1 一致。'));root.append(head);const msg=statusNode(root);let q=newQuote(),history=read('quotes',[]);q.items.push(blankLine());
+const split=el('div',null,'quote-split-layout'),formCol=el('div',null,'quote-form-col no-print'),previewCol=el('aside',null,'quote-preview-col');previewCol.id='quote-preview-panel';
+const previewBar=el('div',null,'quote-preview-bar no-print');previewBar.append(el('span','A4 商业报价单实时预览','quote-preview-label'));
+const previewWrap=el('div',null,'quote-preview-wrap'),previewSheet=el('div',null,'fw-a4-preview-sheet quote-a4-sheet');previewSheet.id='quote-preview-sheet';
+previewWrap.append(previewSheet);previewCol.append(previewBar,previewWrap);split.append(formCol,previewCol);root.append(split);
+function renderQuotePreview(){previewSheet.replaceChildren(buildQuoteDoc(q));}
+async function printQuoteLive(){renderQuotePreview();if(typeof window.fwPrintWysiwyg==='function'){return window.fwPrintWysiwyg(previewSheet,'fw-print-quote');}return printQuote(q);}
+button(previewBar,'导出 PDF / 打印',()=>printQuoteLive(),msg,true);
+const top=card(formCol,'报价单管理');note(top,'所有明细价格由你填写，不调用 AI、不自动匹配价格库。右侧预览区即为最终打印/导出 PDF 的黑白极简 A4 版式。');const topBar=actions(top);button(topBar,'新建空白报价单',()=>{if(q.items.length&&!confirm('清空当前编辑内容并新建报价单？已保存历史不受影响。'))return;q=newQuote();q.items.push(blankLine());drawQuote();status(msg,'已新建空白报价单。');},msg);
+const sheet=card(formCol),title=el('div',null,'st-quote-title');title.append(el('h2','商业报价单信息填写'),el('p','QUOTATION EDITOR'));sheet.append(title);const meta=fields(sheet);meta.classList.add('st-quote-meta');const lines=el('div');sheet.append(lines);const lineBar=actions(sheet);const summary=el('div',null,'st-total');sheet.append(summary);const terms=fields(sheet),outputBar=actions(sheet);button(lineBar,'+ 手动添加明细',()=>{q.items.push(blankLine());drawLines();},msg);
+function drawQuote(){meta.replaceChildren();terms.replaceChildren();for(const [k,l,type] of metaDefs){const target=['payment','delivery'].includes(k)?terms:meta,n=field(target,l,type,q[k],type==='textarea');const sync=()=>{q[k]=n.value;if(k==='currency')updateTotals();else renderQuotePreview();};n.oninput=sync;n.onchange=sync;}drawLines();}
+function updateTotals(){const t=totals(q.items),cur=(q.currency||'CNY').trim()||'CNY';summary.replaceChildren(el('span','税前小计 / Subtotal：'+cur+' '+money(t.base)),el('span','税额合计 / Total Tax：'+cur+' '+money(t.tax)),el('strong','含税总价 / Total incl. Tax：'+cur+' '+money(t.total)));renderQuotePreview();}
 function drawLines(){lines.replaceChildren();note(lines,'税前单价 × 数量 × (1 − 折扣减免%)；税额按行计算并四舍五入到分。税率和折扣输入百分数，如 13 表示 13%，9 折填 10。');if(!q.items.length){empty(lines,'尚无报价明细。点击手动添加明细。');updateTotals();return;}const body=table(lines,[...itemLabels,'税前小计 / Net Amount','税额 / Tax','含税小计 / Gross Amount','操作 / Actions']);q.items.forEach((r,i)=>{const cs=itemKeys.map((k,j)=>{const n=control(j<2?'text':'number',r[k]);n.setAttribute('aria-label',`第 ${i+1} 行 ${itemLabels[j]}`);if(j>=2){n.min='0';n.step=j===2?'0.000001':'0.01';if(j>=4)n.max='100';}return n;});const base=el('span',null,'st-money'),tax=el('span',null,'st-money'),total=el('span',null,'st-money'),op=el('div');button(op,'删除',()=>{q.items.splice(i,1);drawLines();},msg);const tr=row(body,[...cs,base,tax,total,op]);tr.title='数据来源：'+r.source;function update(){const c=calc(r);base.textContent=money(c.base);tax.textContent=money(c.tax);total.textContent=money(c.total);cs.forEach((n,j)=>{const v=r[itemKeys[j]],s=j<2?!!v.trim():scaled(v,j===2?6:2,j===2)!==null&&(j<4||scaled(v,2)<=10000n);n.classList.toggle('st-invalid',!s||n.validity.badInput);n.setAttribute('aria-invalid',String(!s||n.validity.badInput));});updateTotals();}cs.forEach((n,j)=>n.oninput=()=>{r[itemKeys[j]]=n.value;update();});update();});}
-button(outputBar,'保存报价单历史',()=>{validQuote(q);const record={...clone(q),savedAt:new Date().toISOString()};const next=[record,...history.filter(h=>h.id!==q.id)];write('quotes',next);history=next;drawHistory();status(msg,'报价单已保存至本地历史。');},msg,true);button(outputBar,'导出 PDF / 打印',()=>printQuote(q),msg);button(outputBar,'复制报价单文本',async()=>{validQuote(q);await copy(quotationText(q));status(msg,'报价单文本已复制。');},msg);button(outputBar,'导出当前 JSON',()=>{validQuote(q);jsonExport(q.number,q);},msg);button(outputBar,'导出当前 CSV',()=>{validQuote(q);exportQuotes([q],q.number);},msg);
-const hc=card(layout,'报价单历史'),ha=actions(hc),hl=el('div',null,'st-scroll');hc.append(hl);function exportQuotes(records,name){csvExport(name,[['保存时间',...metaDefs.map(x=>x[1]),'序号 / No.',...itemLabels,'税前小计 / Net Amount','税额 / Tax','含税小计 / Gross Amount','报价税前合计','报价税额合计','报价含税总价'],...records.flatMap(h=>{const t=totals(h.items);return quoteRows(h).map(r=>[h.savedAt||'',...metaDefs.map(([k])=>h[k]),...r,money(t.base),money(t.tax),money(t.total)]);})]);}button(ha,'导出历史 JSON',()=>jsonExport('报价历史-'+day(),history),msg);button(ha,'导出历史 CSV',()=>exportQuotes(history,'报价历史-'+day()),msg);button(ha,'清空历史',()=>{if(!confirm('清空当前账号与账套的报价历史？'))return;write('quotes',[]);history=[];drawHistory();status(msg,'报价历史已清空。');},msg).classList.add('st-danger');
+button(outputBar,'保存报价单历史',()=>{validQuote(q);const record={...clone(q),savedAt:new Date().toISOString()};const next=[record,...history.filter(h=>h.id!==q.id)];write('quotes',next);history=next;drawHistory();status(msg,'报价单已保存至本地历史。');},msg,true);button(outputBar,'导出 PDF / 打印',()=>printQuoteLive(),msg);button(outputBar,'复制报价单文本',async()=>{validQuote(q);await copy(quotationText(q));status(msg,'报价单文本已复制。');},msg);button(outputBar,'导出当前 JSON',()=>{validQuote(q);jsonExport(q.number,q);},msg);button(outputBar,'导出当前 CSV',()=>{validQuote(q);exportQuotes([q],q.number);},msg);
+const hc=card(root,'报价单历史');hc.classList.add('no-print');hc.style.marginTop='20px';const ha=actions(hc),hl=el('div',null,'st-scroll');hc.append(hl);function exportQuotes(records,name){csvExport(name,[['保存时间',...metaDefs.map(x=>x[1]),'序号 / No.',...itemLabels,'税前小计 / Net Amount','税额 / Tax','含税小计 / Gross Amount','报价税前合计','报价税额合计','报价含税总价'],...records.flatMap(h=>{const t=totals(h.items);return quoteRows(h).map(r=>[h.savedAt||'',...metaDefs.map(([k])=>h[k]),...r,money(t.base),money(t.tax),money(t.total)]);})]);}button(ha,'导出历史 JSON',()=>jsonExport('报价历史-'+day(),history),msg);button(ha,'导出历史 CSV',()=>exportQuotes(history,'报价历史-'+day()),msg);button(ha,'清空历史',()=>{if(!confirm('清空当前账号与账套的报价历史？'))return;write('quotes',[]);history=[];drawHistory();status(msg,'报价历史已清空。');},msg).classList.add('st-danger');
 function drawHistory(){hl.replaceChildren();if(!history.length){empty(hl,'尚无报价历史。完成报价并点击保存后会显示在这里。');return;}for(const h of history){const r=el('div',null,'st-record'),t=totals(h.items);r.append(el('strong',h.number+' · '+h.customer),el('p',h.date+' · '+h.currency+' '+money(t.total),'st-note'));const a=actions(r);button(a,'打开编辑',()=>{if(q.items.length&&!confirm('打开历史将替换当前编辑内容。继续？'))return;q=clone(h);drawQuote();sheet.scrollIntoView({block:'start',behavior:'smooth'});status(msg,'已打开历史报价。保存将更新此记录。');},msg);button(a,'另存为新报价',()=>{if(q.items.length&&!confirm('另存为新报价将替换当前编辑内容。继续？'))return;q={...clone(h),id:uid(),number:quoteNo(),date:day(),validUntil:plusDays(30)};delete q.savedAt;drawQuote();status(msg,'已创建副本，请确认后保存。');},msg);button(a,'删除',()=>{if(!confirm('删除该条报价历史？'))return;const next=history.filter(x=>x.id!==h.id);write('quotes',next);history=next;drawHistory();status(msg,'已删除。');},msg);hl.append(r);}}
 drawQuote();drawHistory();}
 // Called before collaboration takes its allNav snapshot. Existing permissions remain in force.
 window.fwSmartRegister=function(){
- if(NAV_TREE.some(g=>g.id==='smart-tools'))return;
- // Move existing navigation entries, retaining keys, modules, and permissions.
- const moved=[];
- for(const [groupId,route] of [['fund','fund-loan'],['fa','fa-count']]){
-   const group=NAV_TREE.find(g=>g.id===groupId),index=group.children.findIndex(n=>n.key===route);
-   if(index<0)throw Error('业务助手导航缺少原模块：'+route);
-   const [entry]=group.children.splice(index,1);const {section,...item}=entry;moved.push(item);
+ const bizGroup=NAV_TREE.find(g=>g.id==='biz');
+ if(bizGroup&&!bizGroup.children.some(n=>n.key===QUOTE)){
+   const quoteEntry={key:QUOTE,label:'商业报价单',moduleId:'module-smart-quote',section:'商品与报价'};
+   const catIdx=bizGroup.children.findIndex(n=>n.key==='biz-catalog');
+   if(catIdx>=0)bizGroup.children.splice(catIdx+1,0,quoteEntry);
+   else bizGroup.children.unshift(quoteEntry);
  }
- NAV_TREE.push({id:'smart-tools',num:String(NAV_TREE.length+1),title:'业务助手',children:[...moved,{key:QUOTE,label:'商业报价单',moduleId:'module-smart-quote'}]});
- const workspace=document.querySelector('.workspace-content'),n=el('section',null,'module fw-smart');n.id='module-smart-quote';n.style.display='none';workspace.append(n);
- const old=switchModule;switchModule=function(id){if(id==='module-smart-quote'){const root=document.getElementById(id);if(!root.dataset.stReady){try{quotePage(root);root.dataset.stReady='true';}catch(e){root.replaceChildren(el('h1','商业报价单'),el('p',e.message,'st-status'));}}}return old(id);};
+ if(!document.getElementById('module-smart-quote')){
+   const workspace=document.querySelector('.workspace-content'),n=el('section',null,'module fw-smart');n.id='module-smart-quote';n.style.display='none';workspace.append(n);
+   const old=switchModule;switchModule=function(id){if(id==='module-smart-quote'){const root=document.getElementById(id);if(!root.dataset.stReady){try{quotePage(root);root.dataset.stReady='true';}catch(e){root.replaceChildren(el('h1','商业报价单'),el('p',e.message,'st-status'));}}}return old(id);};
+ }
 };
 })();
 </script>
@@ -18360,6 +18493,42 @@ window.fwSmartRegister=function(){
 #fw-smart-print-root.iv7-doc .iv7-heading{padding-bottom:5px;margin-bottom:5px}#fw-smart-print-root.iv7-doc .iv7-heading h1{font-size:16pt!important}#fw-smart-print-root.iv7-doc .iv7-heading h2{font-size:10pt!important}#fw-smart-print-root.iv7-doc .iv7-field>span,#fw-smart-print-root.iv7-doc h3{font-size:7.6pt;line-height:1.15}#fw-smart-print-root.iv7-doc .iv7-en{font-size:6.6pt;line-height:1.15}#fw-smart-print-root.iv7-doc p{font-size:8.5pt!important;line-height:1.2!important;margin:1px 0!important}#fw-smart-print-root.iv7-doc .iv7-grid>.iv7-field{padding:3px 6px}#fw-smart-print-root.iv7-doc .iv7-parties{margin:6px 0}#fw-smart-print-root.iv7-doc .iv7-parties>section{padding:5px 6px}#fw-smart-print-root.iv7-doc .iv7-parties h3{margin-bottom:3px;padding-bottom:2px}#fw-smart-print-root.iv7-doc .iv7-parties .iv7-field{margin-bottom:3px}#fw-smart-print-root.iv7-doc .iv7-table :is(th,td){padding:4px 3px!important}#fw-smart-print-root.iv7-doc .iv7-totals{margin:4px 0 6px auto}#fw-smart-print-root.iv7-doc .iv7-totals>div{padding:2px 0}#fw-smart-print-root.iv7-doc .iv7-text{padding:4px 0}#fw-smart-print-root.iv7-doc .iv7-sign{display:grid;grid-template-columns:1fr 125px;break-inside:avoid!important;page-break-inside:avoid!important;padding-top:5px;min-height:0}#fw-smart-print-root.iv7-doc .iv7-stamp img{max-width:85px;max-height:65px;break-inside:avoid!important}#fw-smart-print-root.iv7-doc .iv7-sign>*{break-inside:avoid!important}
 }
 @media print{#fw-smart-print-root.iv7-doc .iv7-sign{display:table!important;width:100%;table-layout:fixed;break-inside:avoid!important}#fw-smart-print-root.iv7-doc .iv7-sign>div{display:table-cell!important;vertical-align:top}#fw-smart-print-root.iv7-doc .iv7-sign .iv7-stamp{width:125px}#fw-smart-print-root.iv7-doc .iv7-stamp img{display:inline-block!important;width:64px!important;height:64px!important;max-width:64px!important;max-height:64px!important;object-fit:contain;margin:2px 0 0!important;vertical-align:top}}
+/* 外贸发货发票（PROFORMA / SHIPPING INVOICE）黑白极简横线版式 */
+.iv7-doc.iv7-shipping{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-size:12px;line-height:1.48;color:#000;background:#fff;padding:0;overflow-wrap:anywhere}
+.iv7-doc.iv7-shipping *{box-sizing:border-box;color:#000;background:transparent}
+.iv7-doc.iv7-shipping .iv7-ship-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:2px solid #000;padding:0 0 10px;margin:0 0 10px;break-inside:avoid}
+.iv7-doc.iv7-shipping .iv7-ship-head h1{font-size:21px;font-weight:700;letter-spacing:.3px;line-height:1.2;margin:0;text-align:left}
+.iv7-doc.iv7-shipping .iv7-ship-head h2{font-size:15px;font-weight:700;line-height:1.2;margin:0;text-align:right;white-space:nowrap}
+.iv7-doc.iv7-shipping .iv7-ship-notice{font-size:11.5px;color:#222;margin:0 0 14px;text-align:left;line-height:1.45}
+.iv7-doc.iv7-shipping .iv7-ship-meta{display:grid;grid-template-columns:1fr 1fr;gap:11px 28px;padding:0 0 14px;margin:0 0 14px;border:0;border-bottom:1px solid #000;break-inside:avoid}
+.iv7-doc.iv7-shipping .iv7-ship-meta-item{min-width:0}
+.iv7-doc.iv7-shipping .iv7-ship-meta-label{display:block;font-size:11.5px;font-weight:700;line-height:1.35;color:#000}
+.iv7-doc.iv7-shipping .iv7-ship-meta-val{font-size:12px;font-weight:400;line-height:1.4;margin:3px 0 0;color:#111;white-space:pre-wrap;font-variant-numeric:tabular-nums}
+.iv7-doc.iv7-shipping .iv7-ship-parties{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;padding:0 0 18px;margin:0;border:0;break-inside:avoid}
+.iv7-doc.iv7-shipping .iv7-ship-party-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.iv7-doc.iv7-shipping .iv7-ship-party-block h3{font-size:12.5px;font-weight:700;line-height:1.35;margin:0 0 6px;padding:0;border:0;background:transparent}
+.iv7-doc.iv7-shipping .iv7-ship-party-line{font-size:11.5px;line-height:1.6;margin:1px 0;color:#111;white-space:pre-wrap;overflow-wrap:anywhere}
+.iv7-doc.iv7-shipping .iv7-ship-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11px;margin:4px 0 0;border-top:2px solid #000;border-bottom:1.5px solid #000}
+.iv7-doc.iv7-shipping .iv7-ship-table th,.iv7-doc.iv7-shipping .iv7-ship-table td{border:0;border-bottom:1px solid #ccc;padding:7px 4px;vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;background:transparent}
+.iv7-doc.iv7-shipping .iv7-ship-table th{font-size:11px;font-weight:700;line-height:1.3;border-bottom:1.5px solid #000;vertical-align:bottom}
+.iv7-doc.iv7-shipping .iv7-ship-table tbody tr:last-child td{border-bottom:0}
+.iv7-doc.iv7-shipping .iv7-ship-table :is(th,td):nth-child(1){width:14%;text-align:center}
+.iv7-doc.iv7-shipping .iv7-ship-table :is(th,td):nth-child(2){width:31%;text-align:left}
+.iv7-doc.iv7-shipping .iv7-ship-table :is(th,td):nth-child(3){width:14%;text-align:left}
+.iv7-doc.iv7-shipping .iv7-ship-table :is(th,td):nth-child(4){width:14%;text-align:right}
+.iv7-doc.iv7-shipping .iv7-ship-table :is(th,td):nth-child(5){width:12%;text-align:right}
+.iv7-doc.iv7-shipping .iv7-ship-table :is(th,td):nth-child(6){width:15%;text-align:right}
+.iv7-doc.iv7-shipping .iv7-ship-table td:nth-child(6){font-weight:700}
+.iv7-doc.iv7-shipping .iv7-ship-table td.iv7-ship-empty{text-align:center!important;color:#666!important;padding:14px 6px!important;font-weight:400!important}
+.iv7-doc.iv7-shipping .iv7-ship-total{text-align:right;font-size:17px;font-weight:700;line-height:1.35;margin:14px 0 18px;font-variant-numeric:tabular-nums;break-inside:avoid}
+.iv7-doc.iv7-shipping .iv7-ship-sign{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;align-items:end;padding:0 0 14px;border-bottom:1px solid #000;font-size:12px;break-inside:avoid}
+.iv7-doc.iv7-shipping .iv7-ship-sign-has-stamp{grid-template-columns:1fr 1fr auto}
+.iv7-doc.iv7-shipping .iv7-ship-sign-item{line-height:1.5;color:#111;white-space:pre-wrap}
+.iv7-doc.iv7-shipping .iv7-ship-stamp{text-align:center;min-width:86px}
+.iv7-doc.iv7-shipping .iv7-ship-stamp img{max-width:82px;max-height:70px;object-fit:contain;display:block;margin:0 auto;mix-blend-mode:multiply}
+.iv7-doc.iv7-shipping .iv7-ship-extra{border-top:1px solid #bbb;margin-top:12px;padding-top:8px;break-inside:auto}
+.iv7-doc.iv7-shipping .iv7-ship-extra h3{font-size:11.5px;font-weight:700;margin:0 0 4px;break-after:avoid}
+.iv7-doc.iv7-shipping .iv7-ship-extra p{font-size:11px;line-height:1.5;margin:0;color:#222;white-space:pre-wrap}
 </style>
 <script id="fw-v7-invoice">/* V7 shared invoice document, independent of accounting and storage. */
 window.fwInvoiceV7=(()=>{
@@ -18369,19 +18538,98 @@ window.fwInvoiceV7=(()=>{
  const show=v=>v===undefined||v===null||v===''?'—':String(v);
  const pair=(cn,en)=>{const n=E('span',cn);n.append(E('small',en,'iv7-en'));return n};
  function render(data,shipping=false){
-  const a=E('article','','iv7-doc '+(shipping?'iv7-shipping':'iv7-sales')),head=E('header','','iv7-heading');head.append(E('h1',shipping?'PROFORMA / SHIPPING INVOICE':'SALES INVOICE RECORD'),E('h2',shipping?'外贸发货发票':'销项发票记录'));a.append(head);
-  if(!shipping)a.append(E('p','系统归档预览 · 不替代税务平台开具的法定发票 / Internal record only; not a statutory tax invoice.','iv7-notice'));
+  if(shipping){
+   const a=E('article','','iv7-doc iv7-shipping');
+   const cur=String(data.currency||'USD').trim()||'USD';
+   const head=E('header','','iv7-ship-head');
+   head.append(E('h1','PROFORMA / SHIPPING INVOICE'),E('h2','外贸发货发票'));
+   a.append(head);
+   a.append(E('p','Please complete all information in English / 请使用英文填写业务内容。','iv7-ship-notice'));
+   const meta=E('section','','iv7-ship-meta');
+   const addMeta=(label,val)=>{const item=E('div','','iv7-ship-meta-item');item.append(E('span',label,'iv7-ship-meta-label'),E('div',show(val),'iv7-ship-meta-val'));meta.append(item);};
+   const valType=data.valueType==='noncommercial'?'NO COMMERCIAL VALUE':'COMMERCIAL VALUE';
+   for(const [label,val] of [
+    ['发票编号 / Invoice No.',data.number],
+    ['出口日期 / Date of Exportation',data.date],
+    ['空运提单号码 / Air Waybill No.',data.awb],
+    ['出口编号 / Export References',data.reference],
+    ['物品来源地 / Country of Origin',data.origin],
+    ['出口国 / Country of Export',data.exportCountry],
+    ['物品目的地 / Country of Destination',data.destination],
+    ['贸易方式 / Incoterm',data.incoterm],
+    ['指定地点 / Named Place',data.place],
+    ['货物价值性质 / Value Type',valType],
+    ['币种 / Currency',cur]
+   ])addMeta(label,val);
+   a.append(meta);
+   const parties=E('section','','iv7-ship-parties');
+   const leftCol=E('div','','iv7-ship-party-col'),rightCol=E('div','','iv7-ship-party-col');
+   const buildParty=(title,obj)=>{
+    const p=obj||{},sec=E('div','','iv7-ship-party-block');
+    sec.append(E('h3',title));
+    for(const [lbl,v] of [['公司名称 / Corp Name: ',p.name],['地址 / Address: ',p.address],['姓名 / Attention: ',p.contact],['电话 / Tel No.: ',p.tel]]){
+     sec.append(E('div',lbl+show(v),'iv7-ship-party-line'));
+    }
+    return sec;
+   };
+   leftCol.append(buildParty('发货人 / SHIPPER',data.shipper),buildParty('收货方 / DELIVERY TO',data.consignee));
+   rightCol.append(buildParty('清关人（如不同于收货人） / IMPORTER – IF OTHER THAN CONSIGNEE',data.importer));
+   parties.append(leftCol,rightCol);
+   a.append(parties);
+   const t=E('table','','iv7-ship-table'),tr=t.createTHead().insertRow();
+   for(const h of ['包装件数 / No. of PKGS','货品详细描述 / Description of Goods','材质 / Material','货品数量 / Quantity','单价 / Unit Price','金额 / Amount ('+cur+')']){
+    tr.append(E('th',h));
+   }
+   const tb=t.createTBody();
+   const items=Array.isArray(data.items)?data.items:[];
+   if(!items.length){
+    const er=tb.insertRow(),td=er.insertCell();td.colSpan=6;td.className='iv7-ship-empty';td.textContent='暂无货品明细 / No items yet';
+   }else{
+    for(const r of items){
+     const rowEl=tb.insertRow();
+     const amt=r.printAmount??money(Number(r.qty)*Number(r.price));
+     const vals=[r.packages,r.description,r.material,r.qty,r.price!==''&&r.price!==undefined&&r.price!==null?r.price:'—',amt];
+     for(const v of vals)rowEl.insertCell().textContent=show(v);
+    }
+   }
+   a.append(t);
+   a.append(E('div','合计总价 / Total Invoice Value: '+cur+' '+(data.printTotal??'—'),'iv7-ship-total'));
+   const hasStamp=typeof data.stamp==='string'&&/^(data:image\/(png|jpeg|webp);base64,|\/uploads\/)/i.test(data.stamp);
+   const foot=E('div','','iv7-ship-sign'+(hasStamp?' iv7-ship-sign-has-stamp':''));
+   foot.append(
+    E('div',"发货人签名 / Shipper's Signature: "+show(data.signature),'iv7-ship-sign-item'),
+    E('div','日期 / Date: '+show(data.signDate),'iv7-ship-sign-item')
+   );
+   if(hasStamp){
+    const stamp=E('div','','iv7-ship-stamp iv7-stamp'),img=E('img');
+    img.src=data.stamp;img.alt='用户上传的印章 / Uploaded Seal';
+    stamp.append(img);foot.append(stamp);
+   }
+   a.append(foot);
+   const addExtra=(title,txt)=>{
+    if(!String(txt||'').trim())return;
+    const sec=E('section','','iv7-ship-extra');
+    sec.append(E('h3',title),E('p',txt));
+    a.append(sec);
+   };
+   if(data.printEvidence!==false){
+    addExtra('补充日志 / Supplementary Notes',data.notes);
+    addExtra('证明文件清单（原件另附） / Supporting Documents',(data.attachments||[]).map(x=>x.name||'附件').join('\n'));
+   }
+   addExtra('补充条款 / Terms & Conditions',data.terms);
+   return a;
+  }
+  const a=E('article','','iv7-doc iv7-sales'),head=E('header','','iv7-heading');head.append(E('h1','SALES INVOICE RECORD'),E('h2','销项发票记录'));a.append(head);
+  a.append(E('p','系统归档预览 · 不替代税务平台开具的法定发票 / Internal record only; not a statutory tax invoice.','iv7-notice'));
   const meta=E('div','','iv7-grid');const field=(p,cn,en,v)=>{const d=E('div','','iv7-field');d.append(pair(cn,en),E('p',show(v)));p.append(d)};
-  if(shipping){for(const [cn,en,k] of [['发票编号','Invoice No.','number'],['出口日期','Date of Exportation','date'],['空运提单号码','Air Waybill No.','awb'],['出口编号','Export References','reference'],['物品来源地','Country of Origin','origin'],['出口国','Country of Export','exportCountry'],['物品目的地','Country of Destination','destination'],['贸易方式','Incoterm','incoterm'],['指定地点','Named Place','place'],['币种','Currency','currency']])field(meta,cn,en,data[k]);field(meta,'货物价值性质','Value Type',data.valueType==='commercial'?'有商业价值 / Commercial Value':'无商业价值 / No Commercial Value');}
-  else{for(const [cn,en,v] of [['发票号码','Invoice No.',data.invoiceNumber||data.number],['开票日期','Issue Date',data.date],['发票类型','Invoice Type',data.invoiceType],['办理状态','Status',data.status],['合同 / 来源编号','Contract / Reference',data.source],['收款方式','Payment Method',data.payment],['回执编号 / 原因','Receipt Reference / Reason',data.evidence],['币种','Currency','CNY']])field(meta,cn,en,v)}a.append(meta);
+  for(const [cn,en,v] of [['发票号码','Invoice No.',data.invoiceNumber||data.number],['开票日期','Issue Date',data.date],['发票类型','Invoice Type',data.invoiceType],['办理状态','Status',data.status],['合同 / 来源编号','Contract / Reference',data.source],['收款方式','Payment Method',data.payment],['回执编号 / 原因','Receipt Reference / Reason',data.evidence],['币种','Currency','CNY']])field(meta,cn,en,v);a.append(meta);
   const parties=E('div','','iv7-parties');function party(cn,en,fields){const s=E('section');const h=E('h3');h.append(pair(cn,en));s.append(h);for(const [c,e,v] of fields)field(s,c,e,v);parties.append(s)}
-  if(shipping){for(const [cn,en,k] of [['发货人','SHIPPER','shipper'],['清关人','IMPORTER (IF DIFFERENT)','importer'],['收货方','DELIVERY TO','consignee']]){const p=data[k]||{};party(cn,en,[['公司名称','Corp Name',p.name],['地址','Address',p.address],['联系人','Attention',p.contact],['电话','Tel No.',p.tel]])}}
-  else{for(const [cn,en,k] of [['销售方','SELLER','seller'],['购买方','BUYER','buyer']])party(cn,en,[['公司名称','Company Name',data[k]],['纳税人识别号','Tax ID',data[k+'Tax']],['地址 / 电话','Address / Tel.',data[k+'Address']],['开户行及账号','Bank / Account',data[k+'Bank']]])}a.append(parties);
-  const t=E('table','','iv7-table'),tr=t.createTHead().insertRow();const heads=shipping?[['包装件数','PKGS'],['货品描述','Description'],['材质','Material'],['数量','Qty'],['单价','Unit Price'],['金额','Amount']]:[['货品或劳务名称','Description'],['规格','Spec.'],['单位','Unit'],['数量','Qty'],['单价','Unit Price'],['税前金额','Net'],['税率','VAT %'],['税额','VAT']];for(const [cn,en] of heads){const th=E('th');th.append(pair(cn,en));tr.append(th)}const tb=t.createTBody();for(const r of data.items||[]){const row=tb.insertRow();const vals=shipping?[r.packages,r.description,r.material,r.qty,money(r.price),r.printAmount??money(Number(r.qty)*Number(r.price))]:[r.name,r.spec,r.unit,r.qty,money(r.price),money(r.amount),show(r.rate)+'%',money(r.tax)];for(const v of vals)row.insertCell().textContent=show(v)}a.append(t);
-  const total=E('div','','iv7-totals');function amount(cn,en,v){const line=E('div');line.append(pair(cn,en),E('strong',v));total.append(line)}if(!shipping){amount('税前小计','Subtotal','CNY '+money(data.netAmount??((data.items||[]).reduce((s,r)=>s+Number(r.amount||0),0))));amount('税额合计','VAT Total','CNY '+money(data.taxAmount??((data.items||[]).reduce((s,r)=>s+Number(r.tax||0),0))));}amount(shipping?'合计总价':'价税合计','Total Invoice Value',(shipping?data.currency:'CNY')+' '+(shipping?data.printTotal:money(data.total)));a.append(total);
+  for(const [cn,en,k] of [['销售方','SELLER','seller'],['购买方','BUYER','buyer']])party(cn,en,[['公司名称','Company Name',data[k]],['纳税人识别号','Tax ID',data[k+'Tax']],['地址 / 电话','Address / Tel.',data[k+'Address']],['开户行及账号','Bank / Account',data[k+'Bank']]]);a.append(parties);
+  const t=E('table','','iv7-table'),tr=t.createTHead().insertRow();const heads=[['货品或劳务名称','Description'],['规格','Spec.'],['单位','Unit'],['数量','Qty'],['单价','Unit Price'],['税前金额','Net'],['税率','VAT %'],['税额','VAT']];for(const [cn,en] of heads){const th=E('th');th.append(pair(cn,en));tr.append(th)}const tb=t.createTBody();for(const r of data.items||[]){const row=tb.insertRow();const vals=[r.name,r.spec,r.unit,r.qty,money(r.price),money(r.amount),show(r.rate)+'%',money(r.tax)];for(const v of vals)row.insertCell().textContent=show(v)}a.append(t);
+  const total=E('div','','iv7-totals');function amount(cn,en,v){const line=E('div');line.append(pair(cn,en),E('strong',v));total.append(line)}amount('税前小计','Subtotal','CNY '+money(data.netAmount??((data.items||[]).reduce((s,r)=>s+Number(r.amount||0),0))));amount('税额合计','VAT Total','CNY '+money(data.taxAmount??((data.items||[]).reduce((s,r)=>s+Number(r.tax||0),0))));amount('价税合计','Total Invoice Value','CNY '+money(data.total));a.append(total);
   function block(cn,en,text){if(!String(text||'').trim())return;const s=E('section','','iv7-text');const h=E('h3');h.append(pair(cn,en));s.append(h,E('p',text));a.append(s)}
   if(data.printEvidence!==false){block('补充日志 / 备注','Supplementary Notes',data.notes);block('证明文件清单（原件另附）','Supporting Documents (provided separately)',(data.attachments||[]).map(x=>x.name||'附件').join('\n'));}block('补充条款','Terms & Conditions',data.terms);
-  const foot=E('div','','iv7-sign');const left=E('div');field(left,shipping?'发货人签名':'开票人',shipping?'Shipper’s Signature':'Issued by',shipping?data.signature:data.issuer);if(shipping)field(left,'签署日期','Signature Date',data.signDate);foot.append(left);const stamp=E('div','','iv7-stamp');stamp.append(pair('盖章 / 签章','Company Seal'));if(typeof data.stamp==='string'&&/^(data:image\/(png|jpeg|webp);base64,|\/uploads\/)/i.test(data.stamp)){const img=E('img');img.src=data.stamp;img.alt='用户上传的印章 / Uploaded Seal';stamp.append(img)}else stamp.append(E('p','________________'));foot.append(stamp);a.append(foot);return a;
+  const foot=E('div','','iv7-sign');const left=E('div');field(left,'开票人','Issued by',data.issuer);foot.append(left);const stamp=E('div','','iv7-stamp');stamp.append(pair('盖章 / 签章','Company Seal'));if(typeof data.stamp==='string'&&/^(data:image\/(png|jpeg|webp);base64,|\/uploads\/)/i.test(data.stamp)){const img=E('img');img.src=data.stamp;img.alt='用户上传的印章 / Uploaded Seal';stamp.append(img)}else stamp.append(E('p','________________'));foot.append(stamp);a.append(foot);return a;
  }
  async function print(data,shipping=false){document.getElementById('fw-smart-print-root')?.remove();const root=render(data,shipping);root.id='fw-smart-print-root';document.body.append(root);const clean=()=>{root.remove();document.body.classList.remove('fw-smart-print')};try{await Promise.all([...root.querySelectorAll('img')].map(img=>img.decode()));document.body.classList.add('fw-smart-print');window.addEventListener('afterprint',clean,{once:true});window.print()}catch(e){clean();showToast('打印失败：请检查印章图片是否可读取。')}}
  return {sample,render,print};
@@ -18593,7 +18841,7 @@ const main=[
 ];
 const extra={ 'biz-inventory':'独立扩展账套：网线 SP-001，采购100件×20，税13%，含税2,260；销售40件×35，税13%，含税1,582；期末60件/1,200元。','biz-production':'独立扩展账套：RM-001 配件100件×10；领用40件成本400；CP-001完工20件，成本400。','biz-payroll':'独立扩展账套：张伟，审计咨询部，应发5,000，个人社保500，个税0，实发4,500，单位社保800。','fund-expense':'独立扩展账套：陈明，11-20，办公用品300，银行支付，办公预算1,000。','fund-internal':'独立扩展账套：NB-001，审计咨询部，负责人张伟。','fund-loans':'独立扩展账套：JK-001，张伟，11-17借1,000，11-24归还。','fund-financing':'独立扩展账套：额度100,000；借款20,000，年利率3.6%，11-20放款，2027-05-20到期。','ar-baddebt':'独立扩展账套：新增逾期应收5,000，查看账龄与预警。','fin-budget':'独立扩展账套：2026-11，财务部办公费预算1,000，追加200。','gl-remediation':'独立扩展账套：以逾期应收风险建立整改任务；陈明负责，李静复核。','shipping-invoice':'独立单据练习：PI-202611-001；2026-11-15；AWB TEST-001；出口编号 EX-001；发货方 Example Seller Ltd., Guangzhou, China；收货方 Example Buyer Ltd., Selangor, Malaysia；来源及出口 China，目的地 Malaysia；DAP Selangor；USD；1箱，Network Cable, PVC/Copper，10件×5.00，总值50.00。模拟数据，不用于实际清关。'};
 const initial=()=>({index:0,results:{},active:false});let state=initial(),steps=[],panel,highlight;function gkey(){return 'fw-guide-v5:'+actor()}function readGuide(){try{const s=JSON.parse(localStorage.getItem(gkey())||'null');if(s&&Number.isInteger(s.index)&&s.results)state=s}catch{}}function writeGuide(){try{localStorage.setItem(gkey(),JSON.stringify(state))}catch(e){showToast('无法保存教程进度')}}
-function buildSteps(){const canInvoice=NAV_TREE.some(g=>g.children.some(x=>x.key==='invoice'));const list=NAV_TREE.flatMap(g=>g.id==='smart-tools'&&canInvoice?[...g.children,{key:'shipping-invoice',label:'外贸发货发票'}]:g.children);const allowed=new Set(list.map(x=>x.key));steps=main.filter(x=>x[0]==='setup'?!window.FW_V2_RESTRICTED:allowed.has(x[0]));for(const r of list)if(!steps.some(s=>s[0]===r.key))steps.push([r.key,r.label,extra[r.key]||'协作专项：需要真实服务端和相应角色权限。以演练企业、客户、供应商、采购单 CG-002 和凭证数据检查该模块；无服务端请标记待验证，不能当作通过。','按页面提示操作']);if(findNavMeta('workflow-center'))steps.push(['workflow-center','流程中心','协作专项：查看演练审批任务，核对真实状态；无服务端请标记待验证。','查看待办']);}
+function buildSteps(){const canInvoice=NAV_TREE.some(g=>g.children.some(x=>x.key==='invoice'));const list=NAV_TREE.flatMap(g=>g.id==='trade'&&canInvoice?[...g.children,{key:'shipping-invoice',label:'外贸发货发票'}]:g.children);const allowed=new Set(list.map(x=>x.key));steps=main.filter(x=>x[0]==='setup'?!window.FW_V2_RESTRICTED:allowed.has(x[0]));for(const r of list)if(!steps.some(s=>s[0]===r.key))steps.push([r.key,r.label,extra[r.key]||'协作专项：需要真实服务端和相应角色权限。以演练企业、客户、供应商、采购单 CG-002 和凭证数据检查该模块；无服务端请标记待验证，不能当作通过。','按页面提示操作']);if(findNavMeta('workflow-center'))steps.push(['workflow-center','流程中心','协作专项：查看演练审批任务，核对真实状态；无服务端请标记待验证。','查看待办']);}
 function clearFocus(){highlight?.classList.remove('fw-guide-focus');highlight=null}function focusStep(){clearFocus();const s=steps[state.index];if(!s)return;const n=s[4]&&document.querySelector(s[4]);const target=n&&n.getBoundingClientRect().width?n:s[0]==='setup'?$('suite-book-manage'):document.querySelector('.module.active h1,.module.active h2');if(target){highlight=target;target.classList.add('fw-guide-focus');target.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}}
 function go(){const s=steps[state.index];if(!s)return;if(s[0]==='setup'){if(SUITE_ACTIVE.name===TRAIN){focusStep();return}fwWizardDialog()}else{if(!findNavMeta(s[0]))throw Error('当前角色不可访问该模块');openWorkspaceTab(s[0]);if(activeTabKey!==(s[0]==='shipping-invoice'?'invoice':s[0]))throw Error('当前角色无法打开该模块')}setTimeout(focusStep,180)}
 async function verify(s){if(s[0]!=='setup'&&activeTabKey!==s[0])return '请先定位并完成当前页面，再进行校验';if(!s[5])return null;if(s[5]==='opening'){if(SUITE_ACTIVE.name!==TRAIN)return '当前不是独立演练账套';const b=await financialBook(PERIOD);return b.rows.find(r=>r.code==='1002')?.initial===5000000&&b.rows.find(r=>r.code==='4001')?.initial===-5000000?true:'期初银行/资本余额不正确'}if(SUITE_ACTIVE.name!==TRAIN)return '请切换至独立主案例演练账套';if(s[5]==='bank')return ACCOUNTS.some(a=>a.kind==='BANK'&&a.name.includes('招商银行基本户'))?true:'尚未找到招商银行基本户';if(s[5]==='recon'){const rows=await getAllFromStore(STORE_WORK);return rows.some(r=>r.id?.startsWith('recon:')&&r.period===PERIOD&&r.account?.includes('招商银行基本户')&&r.verified&&r.validationVersion===2&&r.adjustment?.opening===5000000&&r.adjustment?.book===5156000&&r.adjustment?.bank===5156000&&r.adjustment?.gap===0&&r.results?.length===2&&r.results.every(x=>x.status==='MATCH'))?true:'未找到已校验的两笔银行对账记录，或余额与主案例不一致'}if(s[5]==='asset')return phaseGet('assets',[]).some(a=>a.code==='FA-001'&&a.cost===800000&&(a.qty??1)===1)?true:'资产卡片FA-001的原值或数量不正确';if(s[5]==='count')return (countData()||[]).some(t=>t.no==='PD-202611-01'&&t.rows?.some(r=>r.code==='FA-001'&&r.qty===1&&r.actual===1&&r.state==='正常在用'))?true:'尚未找到FA-001实盘1台的正常盘点记录';if(s[5]==='closed')return await work('closed:'+PERIOD)?true:'尚未完成2026-11正式结账，先处理系统提示的阻塞项';const b=await financialBook(PERIOD),end=c=>b.rows.find(r=>r.code===c)?.end||0;if(s[5]==='posted')return end('1002')===5156000&&end('1601')===800000&&end('1122')===0&&sumAccountPrefixes(Object.fromEntries(b.rows.map(r=>[r.code,r.end])),['2221'])===44000&&profitStatement(b,PERIOD).rows.some(r=>r[1]==='一、营业收入'&&r[2]===1000000)?true:'银行、固定资产、应收、增值税或收入余额不符合主案例';if(s[5]==='bs')return balanceStatement(b).gaps?.every(x=>x===0)&&end('1002')===5156000?true:'报表勾稽或银行余额未通过';if(s[5]==='cf'){const a=cashStatement(b,PERIOD,{});const row=a.rows.find(r=>r[1]==='投资活动现金流量净额');return row?.[2]===-904000&&end('1002')===5156000?true:'投资现金流或银行余额不符；检查旧手工调整和凭证'}}
@@ -18604,7 +18852,7 @@ function guidePage(){const root=$('module-finance-guide');if(!root)return;root.r
 const register=window.fwSmartRegister;window.fwSmartRegister=function(){register();const n=$('module-shipping-invoice');
 window.fwSelectInvoiceMode=function(mode){const ship=mode==='shipping';if(ship&&!n.dataset.ready){shipPage(n);n.dataset.ready='1'}n.hidden=!ship;$('invoice-domestic').hidden=ship;$('iv7-mode-domestic').setAttribute('aria-selected',String(!ship));$('iv7-mode-shipping').setAttribute('aria-selected',String(ship));};
 $('iv7-mode-domestic').onclick=()=>fwSelectInvoiceMode('domestic');$('iv7-mode-shipping').onclick=()=>fwSelectInvoiceMode('shipping');
-EXTRA_TABS['shipping-invoice']={key:'shipping-invoice',label:'外贸发货发票',moduleId:'module-invoice',groupTitle:'供应链与薪酬'};
+EXTRA_TABS['shipping-invoice']={key:'shipping-invoice',label:'外贸发货发票',moduleId:'module-invoice',groupTitle:'跨境与电商'};
 const oldOpen=openWorkspaceTab;openWorkspaceTab=function(k){if(k==='shipping-invoice'){const r=oldOpen('invoice');if(activeTabKey==='invoice')fwSelectInvoiceMode('shipping');return r}if(k==='invoice')fwSelectInvoiceMode('domestic');return oldOpen(k)};
 };
 window.fwGuideV5Init=function(){readGuide();const h=$('fw-guide');if(h)h.onclick=()=>{openWorkspaceTab('finance-guide');guidePage()};const old=activateWorkspaceTab;activateWorkspaceTab=function(k){const r=old(k);if(k==='finance-guide'&&activeTabKey===k)guidePage();return r};buildSteps();const dismissKey=()=>gkey()+':dismissed';const markDismissed=()=>{try{localStorage.setItem(dismissKey(),'1')}catch{}};if(state.active){if(state.index>=steps.length)state.index=steps.length;drawPanel()}else if(!Object.keys(state.results).length&&state.index===0&&!window.FW_V2_RESTRICTED&&!(()=>{try{return Boolean(localStorage.getItem(gkey())||localStorage.getItem(dismissKey()))}catch{return true}})()){if(!$('fw-tour-welcome-modal')){const backdrop=E('div','','fw-welcome-backdrop');backdrop.id='fw-tour-welcome-modal';backdrop.setAttribute('role','dialog');backdrop.setAttribute('aria-modal','true');backdrop.setAttribute('aria-labelledby','fw-welcome-title');const card=E('section','','fw-welcome-card');const badge=E('span','新手引导 · 全站贯通演练','fw-welcome-badge');const title=E('h2','第一次使用？开始全站贯通演练');title.id='fw-welcome-title';const desc=E('p','通过动画定位、逐步填写与关键余额核对，快速熟悉从期初建账到三大报表的完整财务流程。','fw-welcome-desc');const actions=E('div','','fw-welcome-actions');const closeModal=()=>{backdrop.remove();document.removeEventListener('keydown',onEsc)};const onEsc=ev=>{if(ev.key==='Escape'){closeModal();markDismissed();stop();}};btn(actions,'跳过引导',()=>{closeModal();markDismissed();stop()});btn(actions,'开始引导',()=>{closeModal();markDismissed();openWorkspaceTab('finance-guide');guidePage();start()},true);card.append(badge,title,desc,actions);backdrop.append(card);document.body.append(backdrop);document.addEventListener('keydown',onEsc)}}};
@@ -18742,27 +18990,27 @@ function pager(root,total,offset,refresh){const p=E('div','','fw2-pager');p.appe
 function busy(root,text='正在读取…'){const p=E('p',text,'fw2-status');p.setAttribute('role','status');root.append(p);return p;}
 function ensure(){if(!state.access)throw Error('请先连接服务并登录。可使用右上角“账户”启用多人协作。');}
 // Collaborating modules are registered dynamically once. No NAV_TREE overrides.
-// The group must remain No. 8 regardless of the order in which scripts initialize.
+// The group remains No. 9 (协作与系统同步) regardless of the order in which scripts initialize.
 let collabGroup=NAV_TREE.find(g=>g.id==='collab');
 if(!collabGroup){
- collabGroup={id:'collab',num:'8',title:'协作与同步',children:[]};
+ collabGroup={id:'collab',num:'9',title:'协作与系统同步',children:[]};
  NAV_TREE.push(collabGroup);
 }else{
- collabGroup.num='8';collabGroup.title='协作与同步';
+ collabGroup.num='9';collabGroup.title='协作与系统同步';
 }
 const definitions=[
- ['collab','collab-hub','协作与同步总览','module-collab-hub'],
- ['biz','collab-ledgers','仓管登记与业务台账','module-collab-ledgers','购销存业务'],
- ['collab','collab-sync','外部表格与同步','module-collab-sync'],
- ['fund','collab-expenses','报销登记与审批','module-collab-expenses','日常收付'],
- ['fa','collab-assets','资产填报台账','module-collab-assets'],
- ['gl','collab-accounts','科目与辅助核算','module-collab-accounts','日常处理'],
- ['gl','collab-vouchers','凭证审批与过账','module-collab-vouchers','日常处理'],
- ['gl','collab-alerts','同步异常与三单核对','module-collab-alerts','期末处理'],
- ['gl','collab-audit','操作审计日志','module-collab-audit','期末处理'],
- ['collab','collab-settings','协作成员与权限','module-collab-settings'],
- ['gl','collab-periods','账期锁定与解锁','module-collab-periods','期末处理'],
- ['tax','tax-vat-close','进项与销项期末结转','module-collab-vat','发票与算税']
+ ['collab','collab-hub','协作与同步总览','module-collab-hub','团队与同步'],
+ ['collab','collab-sync','外部表格与同步','module-collab-sync','团队与同步'],
+ ['collab','collab-alerts','同步异常与三单核对','module-collab-alerts','监控与权限'],
+ ['collab','collab-audit','操作审计日志','module-collab-audit','监控与权限'],
+ ['collab','collab-settings','协作成员与权限','module-collab-settings','监控与权限'],
+ ['biz','collab-ledgers','仓管台账','module-collab-ledgers','库存与生产'],
+ ['fund','collab-expenses','报销登记与审批','module-collab-expenses','报销与借支'],
+ ['fa','collab-assets','资产填报台账','module-collab-assets','固定资产'],
+ ['gl','collab-vouchers','凭证审批与过账','module-collab-vouchers','凭证与科目'],
+ ['gl','collab-accounts','科目与辅助核算','module-collab-accounts','凭证与科目'],
+ ['gl','collab-periods','账期锁定与解锁','module-collab-periods','账簿与结账'],
+ ['tax','tax-vat-close','进销项期末结转','module-collab-vat','发票与算税']
 ];
 function addDynamicNav(groupId,key,label,moduleId,section){
  const g=NAV_TREE.find(row=>row.id===groupId);
@@ -18916,15 +19164,15 @@ async function renderHome(){
  const home=document.querySelector('#module-home .home-container');
  const cards=home.querySelector('.home-cards');
  home.querySelector('.home-title').textContent='财务工作台';
- home.querySelector('.home-desc').textContent=state.access?`${activeSuiteBook().name} · ${state.access.name} · ${state.access.roles.map(L).join('、')}`:'从总账、资金、往来等七大核心板块开始，办理日常记账与月末结账。';
+ home.querySelector('.home-desc').textContent=state.access?`${activeSuiteBook().name} · ${state.access.name} · ${state.access.roles.map(L).join('、')}`:'按「业务 → 往来资金 → 总账税务 → 报表协作」九大板块组织，从日常记账到月末结账一站完成。';
  let toolbar=home.querySelector('.fw2-home-toolbar');
  if(!toolbar){
   toolbar=E('div','','fw2-home-toolbar');
   toolbar.append(E('h2','会计工作流程'),btn('编辑常用模块',editShortcuts));
   cards.before(toolbar);
  }
- // Keep the seven original, illustrated .home-card[data-open-group] nodes intact.
- const standard=['gl','fund','ar','biz','fa','tax','fin'];
+ // Keep the nine illustrated .home-card[data-open-group] nodes intact in 3x3 alignment.
+ const standard=['biz','trade','ar','fund','fa','gl','tax','fin','collab'];
  const elements=new Map([...cards.querySelectorAll(':scope > .home-card[data-open-group]')].map(c=>[c.dataset.openGroup,c]));
  for(const id of standard)if(elements.has(id))cards.append(elements.get(id));
  let favorites=home.querySelector('.fw2-favorites');
@@ -28899,19 +29147,22 @@ dialog.fw2-shortcuts-dialog .fw2-sort-ops .btn {
     if (old) old.remove();
     const dialog = document.createElement('dialog');
     dialog.id = 'cd-import-tpl-dialog';
-    dialog.className = 'cd-tpl-dialog';
+    dialog.className = 'cd-tpl-dialog cd-tpl-studio';
     dialog.innerHTML = `
       <div class="cd-tpl-dlg-head">
         <div>
           <h3>${editTarget ? '编辑自定义合同模板' : '导入 / 新建自定义合同模板'}</h3>
-          <p>支持上传 .docx / .txt / .html 文件，或直接粘贴合同正文；使用 {{变量}} 即可实现实时替换。</p>
+          <p>上传公司现成 Word (.docx) 或粘贴合同正文；选中正文里的文字再点中文字段即可自动关联，无需手写代码。</p>
         </div>
         <button type="button" class="btn cd-tpl-dlg-close" aria-label="关闭">×</button>
       </div>
       <div class="cd-tpl-dlg-body">
-        <div class="cd-tpl-upload-box">
-          <label class="cd-tpl-file-btn">选择本地模板文件（.docx / .txt / .html）<input type="file" id="cd-tpl-file-input" accept=".docx,.txt,.html,.htm"></label>
-          <span class="cd-tpl-file-status" id="cd-tpl-file-status">${editTarget ? '当前格式：' + (editTarget.format === 'html' ? 'HTML' : '文本 / Word') : '未选择文件，也可直接在下方粘贴正文'}</span>
+        <div class="cd-tpl-upload-box cd-tpl-upload-friendly">
+          <div class="cd-tpl-upload-actions">
+            <label class="cd-tpl-file-btn">上传本地合同（.docx / .txt / .html）<input type="file" id="cd-tpl-file-input" accept=".docx,.txt,.html,.htm"></label>
+            <button type="button" class="btn cd-tpl-sample-btn" id="cd-tpl-download-sample">下载 Word 示范模板</button>
+          </div>
+          <span class="cd-tpl-file-status" id="cd-tpl-file-status">${editTarget ? '当前格式：' + (editTarget.format === 'html' ? 'HTML' : '文本 / Word') : '未选择文件，也可直接粘贴公司现有合同正文'}</span>
         </div>
         <div class="cd-tpl-meta-grid">
           <label>模板名称<input type="text" id="cd-tpl-name-input" maxlength="40" placeholder="如：跨境电商代运营协议"></label>
@@ -28923,13 +29174,29 @@ dialog.fw2-shortcuts-dialog .fw2-sort-ops .btn {
             </select>
           </label>
         </div>
-        <div class="cd-tpl-insert-bar">
-          <span>点击插入变量：</span>
-          <div class="cd-tpl-insert-chips" id="cd-tpl-insert-chips"></div>
+        <div class="cd-tpl-editor-bar">
+          <div class="cd-tpl-mode-tabs" role="tablist" aria-label="编辑与预览切换">
+            <button type="button" class="cd-tpl-mode-btn is-active" id="cd-tpl-mode-edit" role="tab" aria-selected="true">编辑正文与关联字段</button>
+            <button type="button" class="cd-tpl-mode-btn" id="cd-tpl-mode-preview" role="tab" aria-selected="false">预览实际效果</button>
+          </div>
+          <div class="cd-tpl-editor-tools">
+            <span class="cd-tpl-linked-count" id="cd-tpl-linked-count">已关联 0 项字段</span>
+            <button type="button" class="btn cd-tpl-detect-btn" id="cd-tpl-auto-detect" title="自动把正文里的“甲方：____”等常见下划线填空转为动态字段">✨ 智能识别填空位</button>
+          </div>
         </div>
-        <label class="cd-tpl-content-label">合同正文模板
-          <textarea id="cd-tpl-content-input" rows="10" placeholder="例如：\n产品供销合同\n合同编号：{{合同编号}}    签订日期：{{签订日期}}\n甲方：{{甲方名称}}（税号：{{甲方税号}}）\n乙方：{{乙方名称}}（税号：{{乙方税号}}）\n\n一、标的物明细\n{{标的明细表}}\n合同总额：{{合同总额}}（大写：{{总额大写}}）\n\n二、付款方式\n{{付款方式}}\n\n三、补充条款\n{{补充条款}}"></textarea>
-        </label>
+        <div id="cd-tpl-edit-pane">
+          <div class="cd-tpl-insert-bar cd-tpl-insert-friendly">
+            <span class="cd-tpl-insert-tip">选中正文文字后点击替换，或在光标处插入：</span>
+            <div class="cd-tpl-insert-chips" id="cd-tpl-insert-chips"></div>
+          </div>
+          <label class="cd-tpl-content-label">合同正文
+            <textarea id="cd-tpl-content-input" rows="10" placeholder="直接粘贴公司现有合同正文，然后：\n1. 点右上角「智能识别填空位」自动转换下划线；\n2. 或用鼠标选中旧合同里的公司名/金额，点上方中文字段一键替换。"></textarea>
+          </label>
+        </div>
+        <div id="cd-tpl-preview-pane" class="cd-tpl-preview-pane" hidden>
+          <div class="cd-tpl-preview-note">以下使用当前表单数据实时预览，保存后将按此排版生成正式合同：</div>
+          <div class="cd-tpl-preview-sheet" id="cd-tpl-preview-sheet"></div>
+        </div>
         <p class="cd-tpl-dlg-err" id="cd-tpl-dlg-err" role="status" aria-live="polite"></p>
       </div>
       <div class="cd-tpl-dlg-foot">
@@ -28945,6 +29212,12 @@ dialog.fw2-shortcuts-dialog .fw2-sort-ops .btn {
     const fileStatus = dialog.querySelector('#cd-tpl-file-status');
     const errEl = dialog.querySelector('#cd-tpl-dlg-err');
     const insertBox = dialog.querySelector('#cd-tpl-insert-chips');
+    const linkedCountEl = dialog.querySelector('#cd-tpl-linked-count');
+    const editPane = dialog.querySelector('#cd-tpl-edit-pane');
+    const previewPane = dialog.querySelector('#cd-tpl-preview-pane');
+    const previewSheet = dialog.querySelector('#cd-tpl-preview-sheet');
+    const btnEdit = dialog.querySelector('#cd-tpl-mode-edit');
+    const btnPreview = dialog.querySelector('#cd-tpl-mode-preview');
     let currentFormat = editTarget?.format || 'text';
 
     if (editTarget) {
@@ -28953,23 +29226,122 @@ dialog.fw2-shortcuts-dialog .fw2-sort-ops .btn {
       contentIn.value = editTarget.content || '';
     }
 
+    const chipButtons = [];
+    function updateLinkedState() {
+      const text = contentIn.value || '';
+      let linked = 0;
+      for (const { token, chip } of chipButtons) {
+        const used = text.includes(token);
+        chip.classList.toggle('is-linked', used);
+        if (used) linked++;
+      }
+      if (linkedCountEl) linkedCountEl.textContent = `已关联 ${linked} 项字段`;
+    }
+
     for (const token of PLACEHOLDERS) {
+      const cleanName = token.replace(/^\{\{|\}\}$/g, '');
       const chip = document.createElement('button');
       chip.type = 'button';
-      chip.className = 'cd-var-chip';
-      chip.textContent = token;
+      chip.className = 'cd-var-chip cd-var-chip-zh';
+      chip.textContent = '＋ ' + cleanName;
+      chip.title = `插入或将选中文本替换为「${cleanName}」`;
       chip.onclick = () => {
         const start = contentIn.selectionStart ?? contentIn.value.length;
         const end = contentIn.selectionEnd ?? contentIn.value.length;
+        const replaced = end > start;
         contentIn.value = contentIn.value.slice(0, start) + token + contentIn.value.slice(end);
         contentIn.focus();
         contentIn.setSelectionRange(start + token.length, start + token.length);
+        updateLinkedState();
+        errEl.classList.remove('is-ok');
+        errEl.classList.add('is-ok');
+        errEl.textContent = replaced ? `已将选中内容替换为动态字段「${cleanName}」` : `已插入动态字段「${cleanName}」`;
       };
       insertBox.append(chip);
+      chipButtons.push({ token, chip });
     }
+    contentIn.addEventListener('input', updateLinkedState);
+    updateLinkedState();
+
+    // 智能识别常见下划线/空白填空位
+    dialog.querySelector('#cd-tpl-auto-detect').onclick = () => {
+      let text = contentIn.value || '';
+      if (!text.trim()) {
+        errEl.classList.remove('is-ok');
+        errEl.textContent = '请先上传合同文件或粘贴合同正文，再执行智能识别。';
+        return;
+      }
+      let count = 0;
+      const rules = [
+        [/(合同编号\s*[：:]\s*)[_＿—\-－\s]{2,}/g, '$1{{合同编号}}'],
+        [/(签订日期\s*[：:]\s*)(?:[_＿\s]{2,}年[_＿\s]{1,}月[_＿\s]{1,}日|[_＿—\-－\s]{2,})/g, '$1{{签订日期}}'],
+        [/(甲方(?:（[^）]*）|\([^)]*\))?\s*[：:]\s*)[_＿—\-－\s]{2,}/g, '$1{{甲方名称}}'],
+        [/(乙方(?:（[^）]*）|\([^)]*\))?\s*[：:]\s*)[_＿—\-－\s]{2,}/g, '$1{{乙方名称}}'],
+        [/(甲方税号\s*[：:]\s*)[_＿—\-－\s]{2,}/g, '$1{{甲方税号}}'],
+        [/(乙方税号\s*[：:]\s*)[_＿—\-－\s]{2,}/g, '$1{{乙方税号}}'],
+        [/((?:合同总额|总金额|价税合计)\s*[：:]\s*(?:¥|￥|人民币)?\s*)[_＿—\-－\s]{2,}/g, '$1{{合同总额}}'],
+        [/((?:总额大写|金额大写|大写)\s*[：:]\s*(?:人民币)?\s*)[_＿—\-－\s]{2,}/g, '$1{{总额大写}}'],
+        [/(付款方式\s*[：:]\s*)[_＿—\-－\s]{2,}/g, '$1{{付款方式}}'],
+        [/(补充条款\s*[：:]\s*)[_＿—\-－\s]{2,}/g, '$1{{补充条款}}']
+      ];
+      for (const [re, rep] of rules) {
+        text = text.replace(re, (...args) => { count++; return args[1] + rep.slice(2); });
+      }
+      let taxSeen = 0;
+      text = text.replace(/(纳税人识别号\s*[：:]\s*)[_＿—\-－\s]{2,}/g, (_, p1) => {
+        taxSeen++;
+        count++;
+        return p1 + (taxSeen === 1 ? '{{甲方税号}}' : '{{乙方税号}}');
+      });
+      contentIn.value = text;
+      updateLinkedState();
+      if (count > 0) {
+        errEl.classList.add('is-ok');
+        errEl.textContent = `已自动识别并关联 ${count} 处填空位，可点击「预览实际效果」查看排版。`;
+      } else {
+        errEl.classList.remove('is-ok');
+        errEl.textContent = '未检测到常见的“名称：____”下划线填空位；可直接用鼠标选中正文文字，再点击上方中文字段替换。';
+      }
+    };
+
+    // 下载 Word 示范模板
+    dialog.querySelector('#cd-tpl-download-sample').onclick = () => {
+      const sampleHtml = `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>标准合同示范模板</title><style>body{font-family:"SimSun","Microsoft YaHei",serif;font-size:12pt;line-height:1.8;color:#111;padding:24px;}h1{text-align:center;font-size:18pt;}</style></head><body><h1>物资采购合同</h1><p>合同编号：{{合同编号}}&nbsp;&nbsp;&nbsp;&nbsp;签订日期：{{签订日期}}</p><p>甲方（采购方）：{{甲方名称}}（税号：{{甲方税号}}）</p><p>乙方（供应方）：{{乙方名称}}（税号：{{乙方税号}}）</p><p><strong>一、标的物及价款明细</strong></p><p>{{标的明细表}}</p><p>合同总额：{{合同总额}}（大写：{{总额大写}}）</p><p><strong>二、付款方式</strong></p><p>{{付款方式}}</p><p><strong>三、补充条款</strong></p><p>{{补充条款}}</p></body></html>`;
+      const blob = new Blob(['\uFEFF' + sampleHtml], { type: 'application/msword;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '合同示范模板.doc';
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      errEl.classList.add('is-ok');
+      errEl.textContent = '已下载「合同示范模板.doc」，在 Word 中修改条款并另存为 .docx 后即可上传。';
+    };
+
+    // 切换编辑 / 实时预览
+    function setMode(mode) {
+      const isPrev = mode === 'preview';
+      btnEdit.classList.toggle('is-active', !isPrev);
+      btnEdit.setAttribute('aria-selected', String(!isPrev));
+      btnPreview.classList.toggle('is-active', isPrev);
+      btnPreview.setAttribute('aria-selected', String(isPrev));
+      editPane.hidden = isPrev;
+      previewPane.hidden = !isPrev;
+      if (isPrev) {
+        const raw = contentIn.value.trim();
+        previewSheet.innerHTML = raw
+          ? substitutePlaceholders(raw, currentFormat)
+          : '<p style="color:#8a8178;text-align:center;padding:28px 0;">请先上传模板或输入合同正文后再预览效果。</p>';
+      }
+    }
+    btnEdit.onclick = () => setMode('edit');
+    btnPreview.onclick = () => setMode('preview');
 
     fileIn.addEventListener('change', async () => {
       errEl.textContent = '';
+      errEl.classList.remove('is-ok');
       const f = fileIn.files?.[0];
       if (!f) return;
       try {
@@ -28994,6 +29366,7 @@ dialog.fw2-shortcuts-dialog .fw2-sort-ops .btn {
           fileStatus.textContent = `已导入文本模板：${f.name}（${text.length} 字）`;
         }
         if (!nameIn.value.trim()) nameIn.value = baseName;
+        updateLinkedState();
       } catch (e) {
         errEl.textContent = e.message || '文件解析失败';
       }
@@ -29001,6 +29374,7 @@ dialog.fw2-shortcuts-dialog .fw2-sort-ops .btn {
 
     dialog.querySelector('#cd-tpl-save-btn').onclick = () => {
       errEl.textContent = '';
+      errEl.classList.remove('is-ok');
       try {
         const name = nameIn.value.trim();
         const content = contentIn.value.trim();
@@ -29672,7 +30046,8 @@ dialog.cd-tpl-dialog::backdrop {
 #voucher-preview-sheet,
 #cd-a4-sheet,
 #inv-print-area,
-#shipping-preview-sheet {
+#shipping-preview-sheet,
+#quote-preview-sheet {
   background: #FFFFFF !important;
   border: 1px solid #DFD9CC;
   border-radius: 6px;
@@ -29761,36 +30136,12 @@ dialog.cd-tpl-dialog::backdrop {
   overflow-x: auto;
 }
 #shipping-preview-sheet {
-  padding: 20px 22px;
+  padding: 26px 28px;
   min-height: 760px;
 }
 #shipping-preview-sheet .iv7-doc {
   padding: 0;
   background: #FFFFFF;
-}
-#shipping-preview-sheet .iv7-doc .iv7-heading {
-  border-bottom: 2px solid #2A2520;
-  padding-bottom: 10px;
-  margin-bottom: 10px;
-}
-#shipping-preview-sheet .iv7-doc .iv7-table th {
-  background: #F7F4EC;
-  color: #2A2520;
-}
-#shipping-preview-sheet .iv7-doc .iv7-parties h3 {
-  color: #2A2520;
-  background: #FAF8F3;
-  padding: 4px 6px;
-  margin: -7px -7px 6px;
-  border-bottom: 1px solid #C8C1B4;
-}
-#shipping-preview-sheet .iv7-doc .iv7-grid,
-#shipping-preview-sheet .iv7-doc .iv7-grid > .iv7-field,
-#shipping-preview-sheet .iv7-doc .iv7-parties,
-#shipping-preview-sheet .iv7-doc .iv7-parties > section,
-#shipping-preview-sheet .iv7-doc .iv7-table th,
-#shipping-preview-sheet .iv7-doc .iv7-table td {
-  border-color: #C8C1B4;
 }
 
 @media (max-width: 1180px) {
@@ -29858,7 +30209,8 @@ dialog.cd-tpl-dialog::backdrop {
   body.fw-print-voucher #voucher-preview-sheet,
   body.fw-print-contract #cd-a4-sheet,
   body.fw-print-invoice #inv-print-area,
-  body.fw-print-shipping #shipping-preview-sheet {
+  body.fw-print-shipping #shipping-preview-sheet,
+  body.fw-print-quote #quote-preview-sheet {
     display: block !important;
     position: static !important;
     inset: auto !important;
@@ -29898,7 +30250,8 @@ dialog.cd-tpl-dialog::backdrop {
   /* 表格容器解除滚动条并完整展开 */
   body.fw-print-wysiwyg .fw-print-target .table-scroll-wrap,
   body.fw-print-wysiwyg .fw-print-target .invoice-lines-scroll,
-  body.fw-print-wysiwyg .fw-print-target .ship-preview-wrap {
+  body.fw-print-wysiwyg .fw-print-target .ship-preview-wrap,
+  body.fw-print-wysiwyg .fw-print-target .quote-preview-wrap {
     overflow: visible !important;
     max-height: none !important;
   }
@@ -29927,7 +30280,18 @@ dialog.cd-tpl-dialog::backdrop {
   body.fw-print-wysiwyg .fw-print-target .invoice-party-grid,
   body.fw-print-wysiwyg .fw-print-target .iv7-parties,
   body.fw-print-wysiwyg .fw-print-target .iv7-totals,
-  body.fw-print-wysiwyg .fw-print-target .iv7-sign {
+  body.fw-print-wysiwyg .fw-print-target .iv7-sign,
+  body.fw-print-wysiwyg .fw-print-target .iv7-ship-head,
+  body.fw-print-wysiwyg .fw-print-target .iv7-ship-meta,
+  body.fw-print-wysiwyg .fw-print-target .iv7-ship-parties,
+  body.fw-print-wysiwyg .fw-print-target .iv7-ship-total,
+  body.fw-print-wysiwyg .fw-print-target .iv7-ship-sign,
+  body.fw-print-wysiwyg .fw-print-target .st-p-hero,
+  body.fw-print-wysiwyg .fw-print-target .st-p-meta,
+  body.fw-print-wysiwyg .fw-print-target .st-p-parties,
+  body.fw-print-wysiwyg .fw-print-target .st-p-summary,
+  body.fw-print-wysiwyg .fw-print-target .st-p-terms,
+  body.fw-print-wysiwyg .fw-print-target .st-p-footer {
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
@@ -29947,7 +30311,7 @@ dialog.cd-tpl-dialog::backdrop {
 <script id="fw-wysiwyg-print-js">
 (function(){
   'use strict';
-  const PRINT_CLASSES = ['fw-print-wysiwyg', 'fw-print-voucher', 'fw-print-contract', 'fw-print-shipping', 'fw-print-invoice'];
+  const PRINT_CLASSES = ['fw-print-wysiwyg', 'fw-print-voucher', 'fw-print-contract', 'fw-print-shipping', 'fw-print-invoice', 'fw-print-quote'];
   let activeCleanup = null;
 
   function clearPrintState() {
@@ -30007,5 +30371,976 @@ dialog.cd-tpl-dialog::backdrop {
 })();
 </script>
 
+<style id="fw-luxe-theme">
+/* ==========================================================================
+   FINANCE WORKBENCH · LUXE REFINEMENT LAYER
+   在原有「奶油纸 / 陶土 / 衬线」设计语言之上，统一间距、层级与细节。
+   仅作用于屏幕显示；打印与账表样式保持原有规则。
+   ========================================================================== */
+@media screen {
+
+/* ---------- 1. 设计令牌 ---------- */
+:root {
+  --bg: #F9F7F2;
+  --surface: #F2EEE5;
+  --card: #FFFFFF;
+  --border: #E7E1D4;
+  --input-bg: #FDFCFA;
+  --text-main: #1F1D1A;
+  --text-muted: #766F64;
+  --primary: #C4623F;
+  --primary-hover: #AE5233;
+  --clay-ink: #9A472B;
+  --radius: 16px;
+  --radius-md: 12px;
+  --radius-control: 10px;
+  --soft-shadow: 0 1px 2px rgba(31,29,26,.04), 0 12px 32px -16px rgba(31,29,26,.12);
+
+  --lx-ink-2: #46423B;
+  --lx-line: #E7E1D4;
+  --lx-line-soft: #EFEAE0;
+  --lx-gold: #B8975A;
+  --lx-side: #FCFBF8;
+  --lx-ring: 0 0 0 3px rgba(196,98,63,.16);
+  --lx-shadow-sm: 0 1px 2px rgba(31,29,26,.05);
+  --lx-shadow-md: 0 1px 2px rgba(31,29,26,.04), 0 10px 28px -14px rgba(31,29,26,.14);
+  --lx-shadow-lg: 0 2px 4px rgba(31,29,26,.04), 0 24px 56px -20px rgba(31,29,26,.22);
+  --lx-header-h: 60px;
+  --lx-footer-h: 32px;
+
+  --header-height: var(--lx-header-h);
+  --sidebar-width: 252px;
+  --sidebar-gutter: 0px;
+  --font-serif: "Playfair Display", "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+}
+html body { background: var(--bg); color: var(--text-main); font-feature-settings: "tnum" 1, "lnum" 1; text-rendering: optimizeLegibility; }
+html body ::selection { background: rgba(196,98,63,.18); }
+html body * { scrollbar-width: thin; scrollbar-color: #D9D0BF transparent; }
+html body *::-webkit-scrollbar { width: 10px; height: 10px; }
+html body *::-webkit-scrollbar-thumb { background: #DCD3C2; border-radius: 10px; border: 3px solid transparent; background-clip: content-box; }
+html body *::-webkit-scrollbar-thumb:hover { background: #C9BEA9; background-clip: content-box; }
+html body :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
+
+/* ---------- 2. 顶栏：一行三区（品牌 · 检索与账套 · 操作） ---------- */
+html body .app-header.fw-header {
+  height: var(--lx-header-h) !important; min-height: var(--lx-header-h) !important;
+  padding: 0 20px !important; gap: 20px !important;
+  display: grid !important; grid-template-columns: auto minmax(0,1fr) auto !important; grid-template-areas: none !important;
+  align-items: center; background: rgba(249,247,242,.86) !important;
+  -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: 1px solid var(--lx-line) !important; box-shadow: none !important;
+}
+html body .fw-header .header-left, html body .fw-header .fw-book-context, html body .fw-header .workbench-actions { grid-area: auto !important; }
+html body .app-logo { gap: 10px; font-size: 19px; font-weight: 600; letter-spacing: -.2px; }
+html body .app-logo > span {
+  display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; font-size: 16px; line-height: 1;
+  color: #fff; background: linear-gradient(145deg, #D9764F, #B5532F); box-shadow: 0 4px 10px -4px rgba(181,83,47,.55), inset 0 0 0 1px rgba(255,255,255,.18);
+}
+html body .fw-header .fw-book-context { display: flex !important; flex-wrap: nowrap !important; align-items: center; gap: 10px !important; justify-self: stretch; min-width: 0; padding-left: 8px; }
+html body .fw-command-search {
+  flex: 1 1 280px; width: auto !important; max-width: 420px; min-width: 200px !important; height: 38px !important;
+  border-radius: 10px !important; background: #fff !important; border: 1px solid var(--lx-line) !important; box-shadow: var(--lx-shadow-sm);
+  transition: border-color .15s, box-shadow .15s;
+}
+html body .fw-command-search:hover { border-color: #D6CCB8 !important; }
+html body .fw-command-search:focus-within { border-color: var(--primary) !important; box-shadow: var(--lx-ring) !important; }
+html body .fw-command-search input { font-size: 13px !important; }
+html body .fw-command-search kbd { font: 600 10.5px var(--font-sans); border-radius: 6px; padding: 2px 6px; background: var(--surface); color: var(--text-muted); }
+html body .fw-header .suite-picker {
+  display: inline-flex; align-items: center; gap: 0; height: 38px; padding: 0 0 0 12px; border: 1px solid var(--lx-line); border-radius: 10px;
+  background: #fff; box-shadow: var(--lx-shadow-sm); font-size: 11.5px; color: var(--text-muted); font-weight: 500;
+}
+html body .fw-header .suite-picker > span { margin-right: 2px; }
+html body .fw-header .suite-picker select {
+  height: 36px !important; min-width: 0 !important; max-width: 160px !important; border: 0 !important; background-color: transparent !important; box-shadow: none !important;
+  padding: 0 28px 0 8px !important; font-size: 13px !important; font-weight: 600; color: var(--text-main);
+}
+html body .fw-header .fw-header-status {
+  border-radius: 8px !important; padding: 5px 10px !important; font-size: 11.5px !important; font-weight: 600 !important;
+  background: transparent !important; border: 1px solid var(--lx-line) !important; color: var(--lx-ink-2) !important;
+}
+html body .fw-header .workbench-actions { display: flex !important; flex-wrap: nowrap !important; gap: 4px !important; align-items: center; }
+html body .fw-header .btn:not(.btn-primary), html body .fw-header summary.btn {
+  height: 36px; border-color: transparent !important; background: transparent !important; box-shadow: none !important; color: var(--lx-ink-2); padding: 0 12px !important; font-size: 13px !important;
+}
+html body .fw-header .btn:not(.btn-primary):hover, html body .fw-header summary.btn:hover { background: rgba(31,29,26,.05) !important; color: var(--text-main); }
+html body .fw-header .btn-primary { height: 38px; margin-left: 8px; padding: 0 18px !important; border-radius: 10px; }
+html body .fw-header #fw-more[open] > summary { background: rgba(31,29,26,.06) !important; }
+html body .fw-more-panel {
+  margin-top: 8px; border: 1px solid var(--lx-line) !important; border-radius: 14px !important; background: #fff !important; box-shadow: var(--lx-shadow-lg) !important; padding: 8px !important;
+}
+html body .fw-more-panel button { border-radius: 8px; padding: 9px 12px; text-align: left; font-size: 13px; }
+html body .fw-more-panel button:hover { background: var(--surface); }
+html body .fw-command-results { border: 1px solid var(--lx-line) !important; border-radius: 14px !important; box-shadow: var(--lx-shadow-lg) !important; overflow: hidden; margin-top: 8px; }
+
+/* 桌面端侧栏收起按钮 */
+html body #fw-lx-rail-toggle {
+  display: inline-grid; place-items: center; width: 34px; height: 34px; margin-right: 6px; border-radius: 9px; border: 1px solid transparent; background: transparent; color: var(--lx-ink-2); cursor: pointer; transition: background .15s;
+}
+html body #fw-lx-rail-toggle:hover { background: rgba(31,29,26,.06); }
+html body .header-left { display: flex; align-items: center; }
+@media (max-width: 1024px) { html body #fw-lx-rail-toggle { display: none; } }
+html body.fw-lx-rail-hidden { --sidebar-width: 0px; }
+html body.fw-lx-rail-hidden .app-sidebar { display: none !important; }
+
+/* ---------- 3. 侧栏：整幅贴边、层级清晰 ---------- */
+html body .app-sidebar {
+  margin: 0 !important; border-radius: 0 !important; border: 0 !important; border-right: 1px solid var(--lx-line) !important;
+  background: var(--lx-side) !important; box-shadow: none !important;
+  top: var(--lx-header-h) !important; height: calc(100vh - var(--lx-header-h)) !important;
+}
+html body .sidebar-header { padding: 18px 20px 6px !important; border: 0 !important; }
+html body .sidebar-header-title { font-size: 10.5px !important; letter-spacing: 2px !important; color: #A29A8B !important; }
+html body .sidebar-home-btn, html body #fw2-center-link {
+  width: calc(100% - 20px) !important; margin: 4px 10px !important; padding: 9px 12px !important; min-height: 38px !important;
+  border-radius: 10px !important; border: 1px solid transparent !important; background: transparent !important; font-size: 13.5px !important; font-weight: 500 !important; color: var(--lx-ink-2) !important;
+  justify-content: flex-start !important; box-shadow: none !important;
+}
+html body .sidebar-home-btn:hover, html body #fw2-center-link:hover { background: var(--surface) !important; }
+html body .sidebar-home-btn.active { background: #FBEFE8 !important; color: var(--clay-ink) !important; font-weight: 600 !important; }
+html body .sidebar-tree { padding: 6px 10px 20px !important; }
+html body .tree-group { margin: 0 0 2px !important; }
+html body .tree-group-btn { padding: 9px 10px !important; border-radius: 10px !important; font-size: 13.5px !important; font-weight: 600 !important; color: var(--text-main) !important; min-height: 40px; }
+html body .tree-group-btn:hover { background: var(--surface) !important; }
+html body .tree-group.open > .tree-group-btn { background: transparent !important; color: var(--clay-ink) !important; }
+html body .tree-group .tree-group-num {
+  width: 24px !important; height: 24px !important; border-radius: 7px !important; font: 600 11.5px var(--font-sans) !important; display: inline-grid; place-items: center;
+  background: var(--surface) !important; color: var(--lx-ink-2) !important; border: 0 !important;
+}
+html body .tree-group.open .tree-group-num { background: var(--primary) !important; color: #fff !important; }
+html body .tree-chevron { font-size: 9px !important; opacity: .55; transition: transform .2s; }
+html body .tree-group.open .tree-chevron { transform: rotate(90deg); opacity: 1; }
+html body .tree-children { margin: 2px 0 8px 22px !important; padding-left: 12px !important; border-left: 1px solid var(--lx-line) !important; }
+html body .tree-subgroup-title { padding: 10px 8px 4px !important; font-size: 10.5px !important; font-weight: 600 !important; letter-spacing: 1.2px !important; color: #A29A8B !important; text-transform: none; }
+html body .app-sidebar .tree-item-btn {
+  min-height: 32px !important; padding: 5px 10px !important; margin: 1px 0 !important; border-radius: 8px !important; border-left: 0 !important;
+  font-size: 13px !important; color: #55504A !important; position: relative;
+}
+html body .app-sidebar .tree-item-btn:hover { background: var(--surface) !important; color: var(--text-main) !important; }
+html body .app-sidebar .tree-item-btn.active { background: #FBEFE8 !important; color: var(--clay-ink) !important; font-weight: 600 !important; }
+html body .app-sidebar .tree-item-btn.active::before { content: ""; position: absolute; left: -13px; top: 8px; bottom: 8px; width: 2px; border-radius: 2px; background: var(--primary); }
+html body .sidebar-footer { padding: 12px 10px !important; border-top: 1px solid var(--lx-line) !important; background: var(--lx-side); position: sticky; bottom: 0; }
+html body .sidebar-customize-btn { width: 100%; justify-content: center; border-radius: 10px !important; font-size: 12.5px !important; background: #fff !important; border: 1px solid var(--lx-line) !important; box-shadow: var(--lx-shadow-sm) !important; }
+
+/* ---------- 4. 工作区标签：浏览器式标签条 ---------- */
+html body .workspace-tabs-bar {
+  padding: 8px 24px 0 24px !important; gap: 12px; background: rgba(249,247,242,.92) !important; border-bottom: 1px solid var(--lx-line) !important;
+  top: var(--lx-header-h) !important; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+html body .workspace-tabs-scroll { background: transparent !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important; gap: 2px; }
+html body .ws-tab {
+  padding: 9px 14px 10px !important; border-radius: 10px 10px 0 0 !important; font-size: 13px !important; color: var(--text-muted) !important; border: 1px solid transparent !important; border-bottom: 0 !important;
+  position: relative; background: transparent !important; box-shadow: none !important;
+}
+html body .ws-tab:hover { background: rgba(31,29,26,.04) !important; color: var(--text-main) !important; }
+html body .ws-tab.active { background: var(--bg) !important; color: var(--text-main) !important; font-weight: 600 !important; border-color: var(--lx-line) !important; margin-bottom: -1px; padding-bottom: 11px !important; }
+html body .ws-tab.active::before { content: ""; position: absolute; left: 12px; right: 12px; top: -1px; height: 2px; border-radius: 0 0 2px 2px; background: var(--primary); }
+html body .ws-tab-dot { display: none !important; }
+html body .workspace-tabs-actions { padding-bottom: 6px; }
+html body .btn-mini { min-height: 30px; padding: 0 12px !important; border-radius: 8px !important; font-size: 12px !important; }
+
+/* ---------- 5. 工作区与模块页眉 ---------- */
+html body .module { padding: 28px 40px 64px !important; max-width: 1560px !important; }
+html body .module[data-lx-group]:not(#module-home)::before {
+  content: attr(data-lx-group); display: block; margin: 0 0 10px; font: 600 11px var(--font-sans); letter-spacing: 2.2px; color: var(--primary); text-transform: uppercase;
+}
+html body .module-header {
+  margin: 0 0 24px !important; padding: 0 0 20px !important; align-items: flex-end !important; gap: 16px 24px !important; border-bottom: 1px solid var(--lx-line) !important; position: relative;
+}
+html body .module-header::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 56px; height: 2px; background: var(--lx-gold); }
+html body .module-header h1, html body .module-header .serif-title {
+  font-family: var(--font-serif) !important; font-size: 28px !important; font-weight: 600 !important; line-height: 1.25 !important; letter-spacing: -.3px !important; margin: 0 0 6px !important; color: var(--text-main);
+}
+html body .module-header p { font-size: 13.5px; line-height: 1.7; max-width: 78ch; color: var(--text-muted); margin: 0; }
+html body .module h2, html body .module h3, html body .module h4, html body .panel-heading { font-family: var(--font-sans); font-weight: 600; letter-spacing: 0; color: var(--text-main); }
+html body .module h2 { font-size: 18px; }
+html body .module h3 { font-size: 15.5px; }
+
+/* ---------- 6. 面板与卡片 ---------- */
+html body .panel, html body .card-block, html body .cd-block, html body .tb-section, html body .budget-panel, html body .fa-panel, html body .gov-panel {
+  background: var(--card); border: 1px solid var(--lx-line) !important; border-radius: 16px !important; box-shadow: var(--lx-shadow-md);
+}
+html body .panel { padding: 24px 26px !important; margin-bottom: 20px !important; }
+html body .panel-heading, html body .ec-section-head, html body .fr-section-head, html body .fa-panel-head, html body .cd-block-title {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--lx-line-soft);
+}
+html body .note-text { font-size: 12.5px; line-height: 1.7; color: var(--text-muted); }
+html body .panel .note-text:first-child, html body .module-header .note-text { background: none; }
+html body .fr-kpi, html body .ec-kpi, html body .cm-stat-pill, html body .quick-card {
+  background: var(--card); border: 1px solid var(--lx-line) !important; border-radius: 14px !important; box-shadow: var(--lx-shadow-sm);
+}
+html body .fr-kpi-label, html body .ec-kpi-label { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+html body .fr-kpi-val, html body .ec-kpi-val { font: 600 24px/1.2 var(--font-sans); letter-spacing: -.4px; font-variant-numeric: tabular-nums; }
+html body .fr-kpi-sub, html body .ec-kpi-sub { font-size: 12px; color: var(--text-muted); }
+
+/* ---------- 7. 按钮 ---------- */
+html body .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 16px; border-radius: 10px !important;
+  font: 500 13px/1 var(--font-sans); letter-spacing: 0; box-shadow: var(--lx-shadow-sm);
+  transition: background .15s, border-color .15s, box-shadow .15s, transform .15s; cursor: pointer;
+}
+html body .btn:active { transform: translateY(1px); }
+html body .btn:disabled, html body .btn[disabled] { opacity: .5; cursor: not-allowed; box-shadow: none; }
+html body .btn:not(.btn-primary):not(.is-primary):hover { border-color: #D3C8B2; }
+html body :is(.btn-primary, .btn-mini-primary, .is-primary) {
+  background: linear-gradient(180deg, #CC6C48, #BC5936) !important; border-color: #B1522F !important; color: #fff !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 6px 14px -6px rgba(181,83,47,.55) !important;
+}
+html body :is(.btn-primary, .btn-mini-primary, .is-primary):hover { background: linear-gradient(180deg, #C4623F, #AE5233) !important; border-color: #9F4A2B !important; }
+html body .btn-danger { color: #A83A32; border-color: #E8C9C4; background: #FFF9F8; }
+html body .btn-danger:hover { background: #FCECEA; border-color: #D9A39B; }
+html body .toolbar, html body .section-actions, html body .ec-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+/* ---------- 8. 表单控件 ---------- */
+html body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]), html body select, html body textarea {
+  font: 400 13.5px var(--font-sans); color: var(--text-main); background-color: var(--input-bg); border: 1px solid var(--lx-line); border-radius: 10px; padding: 0 12px; min-height: 38px;
+  transition: border-color .15s, box-shadow .15s, background-color .15s;
+}
+html body textarea { padding: 10px 12px; line-height: 1.6; min-height: 84px; }
+html body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):hover, html body select:hover, html body textarea:hover { border-color: #D3C8B2; }
+html body input:focus, html body select:focus, html body textarea:focus { outline: 0 !important; border-color: var(--primary) !important; box-shadow: var(--lx-ring) !important; background-color: #fff; }
+html body select:not([multiple]):not([size]) {
+  -webkit-appearance: none; appearance: none; padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%23857F73' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 11px center;
+}
+html body input[disabled], html body select[disabled], html body textarea[disabled], html body input[readonly] { background-color: var(--surface); color: var(--lx-ink-2); }
+html body input[type=checkbox], html body input[type=radio] { accent-color: var(--primary); }
+html body label { font-size: 12.5px; font-weight: 600; color: var(--lx-ink-2); }
+html body .form-grid, html body .ec-form-grid, html body .phase-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px 20px; align-items: end; }
+html body .form-group { display: flex; flex-direction: column; gap: 6px; }
+html body .form-grid > label, html body .ec-form-grid > label { display: flex; flex-direction: column; gap: 6px; }
+
+/* ---------- 9. 表格：账簿式排版 ---------- */
+html body .report-table-wrap, html body .table-scroll-wrap, html body .table-scroll {
+  border: 1px solid var(--lx-line); border-radius: 14px; overflow: auto; background: #fff; box-shadow: var(--lx-shadow-sm);
+}
+html body .fin-table, html body .data-table, html body .acc-table { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+html body .fin-table th, html body .data-table th, html body .acc-table th {
+  position: sticky; top: 0; z-index: 1; padding: 11px 14px; background: #F6F2EA; color: var(--lx-ink-2); font-size: 12px; font-weight: 600; letter-spacing: .3px;
+  border-bottom: 1px solid var(--lx-line); white-space: nowrap;
+}
+html body .fin-table td, html body .data-table td, html body .acc-table td { padding: 11px 14px; font-size: 13px; border-bottom: 1px solid var(--lx-line-soft); color: var(--text-main); }
+html body .fin-table tbody tr:hover td, html body .data-table tbody tr:hover td, html body .acc-table tbody tr:hover td { background: #FBF8F2; }
+html body .fin-table tbody tr:last-child td, html body .data-table tbody tr:last-child td, html body .acc-table tbody tr:last-child td { border-bottom: 0; }
+html body .fin-table tfoot td, html body .fin-table tr.total td { background: #F9F6EF; font-weight: 600; border-top: 1px solid var(--lx-line); }
+html body .num, html body td.num, html body th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---------- 10. 分段标签、徽标与提示 ---------- */
+html body .acc-tab, html body .gov-tab, html body .cash-tab, html body .tab {
+  border-radius: 9px !important; font-size: 13px; font-weight: 500; padding: 8px 14px; color: var(--text-muted); border: 1px solid transparent; background: transparent; cursor: pointer; transition: all .15s;
+}
+html body .acc-tab:hover, html body .gov-tab:hover, html body .cash-tab:hover, html body .tab:hover { color: var(--text-main); background: rgba(31,29,26,.04); }
+html body .acc-tab.active, html body .gov-tab.active, html body .cash-tab.active, html body .tab.active { background: #fff; color: var(--text-main); font-weight: 600; border-color: var(--lx-line); box-shadow: var(--lx-shadow-sm); }
+html body .badge, html body .status-pill { border-radius: 999px; padding: 2px 9px; font-size: 11.5px; font-weight: 600; letter-spacing: .1px; }
+
+/* ---------- 11. 对话框与提示 ---------- */
+html body dialog.modal-card, html body .modal-card {
+  border: 1px solid var(--lx-line) !important; border-radius: 20px !important; padding: 28px 30px !important; background: #fff; box-shadow: var(--lx-shadow-lg) !important;
+}
+html body dialog::backdrop { background: rgba(31,29,26,.38); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+html body .modal-overlay { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); background: rgba(31,29,26,.38); }
+html body .modal-title, html body dialog.modal-card > h2 { font: 600 20px/1.3 var(--font-serif); margin-bottom: 10px; }
+html body .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+html body #toast { bottom: calc(var(--lx-footer-h) + 22px) !important; border-radius: 12px !important; padding: 13px 20px !important; font-size: 13.5px; background: #25221E !important; box-shadow: var(--lx-shadow-lg) !important; }
+html body .fw-tour { border-radius: 18px !important; box-shadow: var(--lx-shadow-lg) !important; }
+
+/* ---------- 12. 底栏：单行状态条，免责声明悬停展开 ---------- */
+html body .suite-footer {
+  height: var(--lx-footer-h) !important; padding: 0 20px !important; display: flex !important; align-items: center; gap: 14px;
+  background: rgba(249,247,242,.92) !important; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-top: 1px solid var(--lx-line) !important;
+  font-size: 11.5px !important; color: var(--text-muted); overflow: visible; position: fixed;
+}
+html body .suite-footer p { margin: 0 !important; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; color: var(--text-muted); }
+html body .suite-footer .storage-mode-note, html body .suite-footer #storage-mode-note { background: none !important; border: 0 !important; padding: 0 !important; margin: 0 !important; flex: 1 1 auto; box-shadow: none !important; }
+html body .suite-footer .fw-lx-legal-btn {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px; border: 1px solid var(--lx-line); border-radius: 999px; background: #fff; font: 500 11px var(--font-sans); color: var(--lx-ink-2); cursor: default;
+}
+html body .suite-footer .fw-lx-legal {
+  position: absolute; left: 14px; right: 14px; bottom: calc(100% + 8px); display: none; padding: 14px 18px; border: 1px solid var(--lx-line); border-radius: 14px; background: #fff; box-shadow: var(--lx-shadow-lg);
+}
+html body .suite-footer .fw-lx-legal p { white-space: normal; overflow: visible; margin: 0 0 6px !important; font-size: 12px; }
+html body .suite-footer .fw-lx-legal p:last-child { margin: 0 !important; }
+html body .suite-footer:hover .fw-lx-legal, html body .suite-footer:focus-within .fw-lx-legal { display: block; }
+html body .workspace-content { padding-bottom: calc(var(--lx-footer-h) + 12px) !important; }
+
+/* ---------- 13. 首页：编辑式门户 ---------- */
+html body #module-home { padding-top: 24px !important; }
+html body .home-container { max-width: 1320px !important; padding-top: 0 !important; min-height: 0 !important; }
+html body .home-header-text {
+  grid-template-columns: minmax(0,1fr) 210px !important; gap: 24px !important; padding: 34px 40px !important; margin-bottom: 20px !important; border-radius: 22px !important;
+  background: radial-gradient(120% 140% at 100% 0%, #F8E7DC 0%, rgba(248,231,220,0) 55%), linear-gradient(180deg, #FFFFFF, #F7F3EA) !important;
+  border: 1px solid var(--lx-line); box-shadow: var(--lx-shadow-md) !important; position: relative; overflow: hidden;
+}
+html body .home-header-text::after { content: ""; position: absolute; left: 40px; right: 40px; bottom: 0; height: 1px; background: linear-gradient(90deg, var(--lx-gold), rgba(184,151,90,0) 60%); }
+html body .home-subtitle-top { font: 600 11px var(--font-sans) !important; letter-spacing: 3px !important; color: var(--primary) !important; margin-bottom: 14px !important; }
+html body .home-title { font: 600 34px/1.25 var(--font-serif) !important; letter-spacing: -.4px !important; margin: 0 0 10px !important; color: var(--text-main) !important; }
+html body .home-title i { color: var(--clay-ink); }
+html body .home-desc { font-size: 14px !important; line-height: 1.8 !important; max-width: 58ch; color: var(--text-muted) !important; margin: 0 !important; }
+html body .hero-art { width: 100% !important; max-width: 210px; height: auto; justify-self: end; filter: drop-shadow(0 14px 18px rgba(154,71,43,.12)); }
+
+html body .fw-home-metrics {
+  margin: 0 0 28px !important; padding: 22px 26px 24px !important; background: var(--card) !important; border: 1px solid var(--lx-line) !important; border-radius: 18px !important; box-shadow: var(--lx-shadow-md) !important;
+}
+html body .fw-home-metrics-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px !important; }
+html body .fw-home-metrics-head h2 { font: 600 15px var(--font-sans) !important; letter-spacing: .2px; color: var(--lx-ink-2); }
+html body .fw-home-period-picker { display: inline-flex !important; align-items: center; gap: 10px; white-space: nowrap; font-size: 12px; color: var(--text-muted); font-weight: 500; }
+html body .fw-home-period-picker input { min-height: 34px; width: 150px; }
+html body .fw-home-metrics dl { display: grid !important; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 0 !important; margin: 0; }
+html body .fw-home-metrics dl > div {
+  padding: 4px 24px !important; border: 0 !important; border-left: 1px solid var(--lx-line-soft) !important; position: relative;
+}
+html body .fw-home-metrics dl > div:first-child { border-left: 0 !important; padding-left: 0 !important; }
+html body .fw-home-metrics dt { font-size: 12px !important; font-weight: 500; letter-spacing: .3px; color: var(--text-muted) !important; margin-bottom: 8px; }
+html body .fw-home-metrics dd { margin: 0; font: 600 28px/1.15 var(--font-sans) !important; letter-spacing: -.6px; font-variant-numeric: tabular-nums; color: var(--text-main); }
+
+html body .fw2-home-toolbar { margin: 0 0 16px !important; padding: 0; display: flex; align-items: center; justify-content: space-between; }
+html body .fw2-home-toolbar h2 { font: 600 17px var(--font-sans) !important; display: flex; align-items: center; gap: 12px; }
+html body .fw2-home-toolbar h2::before { content: ""; width: 4px; height: 18px; border-radius: 2px; background: var(--primary); }
+html body #module-home .fw2-home-toolbar button { height: 34px; border-radius: 10px !important; border: 1px solid var(--lx-line) !important; color: var(--lx-ink-2) !important; background: #fff !important; font-size: 12.5px; }
+
+html body .home-cards { grid-template-columns: repeat(3, minmax(0,1fr)) !important; gap: 18px !important; counter-reset: lxcard; margin-top: 0 !important; }
+@media (min-width: 1700px) { html body .home-cards { grid-template-columns: repeat(4, minmax(0,1fr)) !important; } }
+@media (max-width: 1180px) { html body .home-cards { grid-template-columns: repeat(2, minmax(0,1fr)) !important; } }
+@media (max-width: 720px) { html body .home-cards { grid-template-columns: 1fr !important; } html body .fw-home-metrics dl { grid-template-columns: repeat(2, 1fr); row-gap: 18px !important; } html body .fw-home-metrics dl > div:nth-child(3) { border-left: 0 !important; padding-left: 0 !important; } html body .home-header-text { grid-template-columns: 1fr !important; } html body .hero-art { display: none; } }
+html body #module-home .home-card {
+  counter-increment: lxcard; position: relative; display: flex !important; flex-direction: column; min-height: 0 !important; height: 100%; padding: 22px 22px 16px !important; overflow: hidden;
+  background: var(--card) !important; border: 1px solid var(--lx-line) !important; border-radius: 18px !important; box-shadow: var(--lx-shadow-sm) !important; cursor: pointer;
+  transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s, border-color .25s;
+}
+html body #module-home .home-card::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--art, var(--art-terracotta)); opacity: .9;
+}
+html body #module-home .home-card:hover { transform: translateY(-3px); border-color: #D9CDB6 !important; box-shadow: var(--lx-shadow-md) !important; }
+html body #module-home .home-card:not([data-shortcut])::after {
+  content: counter(lxcard, decimal-leading-zero); position: absolute; right: 20px; bottom: 10px; font: 600 44px/1 var(--font-serif); color: rgba(31,29,26,.045); pointer-events: none; letter-spacing: -1px;
+}
+html body #module-home .home-card-content { padding: 0 !important; max-width: none !important; display: flex; flex-direction: column; flex: 1; z-index: 1; }
+html body #module-home .home-card h3 { font: 600 17px/1.35 var(--font-sans) !important; margin: 0 0 6px !important; color: var(--text-main) !important; letter-spacing: 0 !important; padding-right: 64px; }
+html body #module-home .home-card p { font-size: 12.5px !important; line-height: 1.65 !important; color: var(--text-muted) !important; margin: 0 0 14px !important; }
+html body #module-home .home-card .card-svg-bg { position: absolute !important; top: 14px; right: 14px; width: 54px !important; height: 46px !important; opacity: 1; transform: none !important; z-index: 0; }
+html body #module-home .home-card .btn-enter {
+  margin-top: auto; align-self: flex-start; padding: 6px 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; color: var(--clay-ink) !important; font: 600 12.5px var(--font-sans) !important; border-radius: 0 !important;
+}
+html body #module-home .home-card .btn-enter:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* 首页卡片里的直达入口（脚本生成） */
+html body .fw-lx-links { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 12px; padding-top: 12px; border-top: 1px dashed var(--lx-line); position: relative; z-index: 2; }
+html body .fw-lx-links button {
+  height: 26px; padding: 0 10px; border-radius: 7px; border: 1px solid var(--lx-line-soft); background: #FAF8F3; color: var(--lx-ink-2); font: 500 12px var(--font-sans); cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+html body .fw-lx-links button:hover { background: #FBEFE8; border-color: #EBC9B8; color: var(--clay-ink); }
+html body .fw-lx-links button.more { color: var(--text-muted); background: transparent; border-style: dashed; }
+
+html body .fw2-favorites { margin-top: 30px; }
+html body .fw2-favorites > h2 { font: 600 17px var(--font-sans) !important; display: flex; align-items: center; gap: 12px; }
+html body .fw2-favorites > h2::before { content: ""; width: 4px; height: 18px; border-radius: 2px; background: var(--lx-gold); }
+html body #module-home .fw2-favorite-cards .home-card[data-shortcut] { min-height: 92px !important; padding: 16px 18px !important; border-radius: 14px !important; }
+
+/* ---------- 14. 响应式微调 ---------- */
+@media (max-width: 1180px) {
+  html body .fw-header .fw-book-context .suite-picker > span { display: none; }
+  html body .fw-header .workbench-actions .btn:not(.btn-primary) { padding: 0 8px !important; }
+}
+@media (max-width: 1024px) {
+  html body .module { padding: 22px 20px 56px !important; }
+  html body .workspace-tabs-bar { padding: 8px 14px 0 !important; }
+  html body .app-header.fw-header { grid-template-columns: auto minmax(0,1fr) !important; height: auto !important; min-height: var(--lx-header-h) !important; padding: 8px 14px !important; row-gap: 8px !important; }
+  html body .fw-header .workbench-actions { grid-column: 1 / -1; justify-content: flex-end; flex-wrap: wrap !important; }
+  html body .app-sidebar { top: 0 !important; height: 100vh !important; box-shadow: var(--lx-shadow-lg) !important; }
+}
+@media (prefers-reduced-motion: reduce) { html body * { transition: none !important; animation: none !important; } }
+
+
+/* ---------- 15. 补丁：顶栏空间分配、首页横幅优先级 ---------- */
+html body .fw-command-search { flex: 1 1 220px; max-width: 340px; min-width: 150px !important; }
+html body .fw-header .suite-picker select { max-width: 150px !important; }
+html body .fw-header .fw-book-context label.suite-picker:nth-of-type(2) { font-size: 0; padding-left: 12px; }
+html body .fw-header .fw-book-context label.suite-picker:nth-of-type(2)::before { content: "视角"; font-size: 11.5px; color: var(--text-muted); font-weight: 500; }
+html body .fw-header .fw-book-context label.suite-picker:nth-of-type(2) select { font-size: 13px !important; max-width: 128px !important; }
+html body .fw-header .fw-book-context > .btn { flex: none; }
+html body .fw-header .fw-header-status { flex: none; }
+@media (max-width: 1599px) {
+  html body .fw-header .suite-picker > span { display: none; }
+  html body .fw-header .suite-picker { padding-left: 4px; }
+  html body .fw-header .fw-book-context label.suite-picker:nth-of-type(2) { padding-left: 12px; }
+  html body .fw-header .fw-header-status > span { display: none; }
+  html body .fw-header .fw-header-status { padding: 0 !important; width: 36px; height: 36px; justify-content: center; border: 0 !important; }
+  html body .fw-header .fw-header-status::before { width: 8px; height: 8px; }
+}
+html body .fw-header .workbench-actions .btn svg { flex: none; }
+
+html body #module-home .home-header-text {
+  display: grid !important; grid-template-columns: minmax(0,1fr) 200px !important; gap: 24px !important; padding: 30px 40px 32px !important; margin: 0 0 20px !important;
+  background: radial-gradient(120% 140% at 100% 0%, #F8E7DC 0%, rgba(248,231,220,0) 55%), linear-gradient(180deg, #FFFFFF, #F7F3EA) !important;
+  border: 1px solid var(--lx-line); box-shadow: var(--lx-shadow-md) !important; border-radius: 22px !important; align-items: center;
+}
+html body #module-home .home-subtitle-top, html body #module-home .home-header-text .home-subtitle-top { display: block !important; }
+html body #module-home .hero-art { display: block !important; max-width: 200px !important; max-height: 150px !important; }
+@media (max-width: 720px) { html body #module-home .home-header-text { grid-template-columns: 1fr !important; padding: 24px !important; } html body #module-home .hero-art { display: none !important; } }
+
+
+html body #module-home .home-subtitle-top { background: none !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; width: auto !important; display: inline-block !important; }
+html body #module-home .home-subtitle-top::before, html body #module-home .home-subtitle-top::after { display: none !important; }
+
+
+/* ---------- 16. 固定导航：修复 body 成为滚动容器导致 sticky 失效 ---------- */
+html body { overflow-x: clip !important; overflow-y: visible !important; }
+html body .app-header.fw-header { position: sticky !important; top: 0 !important; z-index: 300 !important; }
+html body .workspace-tabs-bar { position: sticky !important; top: var(--lx-header-h) !important; z-index: 120 !important; }
+html body .app-sidebar { position: sticky !important; z-index: 130 !important; }
+@media (max-width: 1024px) { html body .app-sidebar { position: fixed !important; z-index: 400 !important; } }
+html body .app-shell { align-items: flex-start !important; }
+
+
+/* ---------- 17. 收尾：窄屏顶栏、卡片补位、状态点 ---------- */
+html body .fw-header .fw-header-status { box-shadow: none !important; background: none !important; filter: none !important; }
+html body .home-cards > .home-card:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
+html body .home-cards > .home-card:last-child:nth-child(3n+1) .fw-lx-links { max-width: 760px; }
+@media (min-width: 1700px) { html body .home-cards { grid-template-columns: repeat(3, minmax(0,1fr)) !important; } }
+@media (max-width: 1180px) {
+  html body .home-cards > .home-card:last-child:nth-child(3n+1) { grid-column: auto; }
+  html body .home-cards > .home-card:last-child:nth-child(2n+1) { grid-column: 1 / -1; }
+}
+@media (max-width: 1024px) {
+  html body .app-header.fw-header { grid-template-columns: minmax(0,1fr) !important; row-gap: 8px !important; position: static !important; }
+  html body .fw-header .app-logo { display: flex !important; }
+  html body .fw-header .fw-book-context { width: 100%; overflow-x: auto; padding: 2px 0 4px; flex-wrap: nowrap !important; }
+  html body .fw-header .fw-command-search { flex: 0 0 200px; }
+  html body .fw-header .suite-picker { flex: none; }
+  html body .fw-header .workbench-actions { overflow-x: auto; flex-wrap: nowrap !important; justify-content: flex-start; padding-bottom: 2px; }
+  html body .fw-header .workbench-actions .btn, html body .fw-header summary.btn { flex: none; white-space: nowrap; }
+  html body .workspace-tabs-bar { top: 0 !important; }
+  html body .app-sidebar { top: 0 !important; }
+}
+
+
+@media (max-width: 720px) { html body .fw-home-metrics dd { font-size: 20px !important; white-space: nowrap; } html body #module-home { padding-left: 16px !important; padding-right: 16px !important; } }
+
+}
+
+</style>
+<script id="fw-luxe-enhance">
+(function () {
+  'use strict';
+  /* Luxe refinement layer · 仅做增量增强，不改动原有业务逻辑与 DOM 标识 */
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var raf = window.requestAnimationFrame || function (f) { return setTimeout(f, 16); };
+
+  /* 1. 桌面端侧栏收起 / 展开（偏好记忆在本机） */
+  function initRail() {
+    var left = $('.header-left');
+    if (!left || $('#fw-lx-rail-toggle')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.id = 'fw-lx-rail-toggle';
+    btn.setAttribute('aria-label', '收起或展开左侧导航'); btn.title = '收起 / 展开导航';
+    btn.innerHTML = '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="3"/><path d="M7.5 3.5v13"/></svg>';
+    left.insertBefore(btn, left.firstChild);
+    var key = 'fw-lx-rail-hidden';
+    try { if (localStorage.getItem(key) === '1') document.body.classList.add('fw-lx-rail-hidden'); } catch (e) {}
+    btn.addEventListener('click', function () {
+      var hidden = document.body.classList.toggle('fw-lx-rail-hidden');
+      try { localStorage.setItem(key, hidden ? '1' : '0'); } catch (e) {}
+    });
+  }
+
+  /* 2. 模块页眉上方的「编号 · 板块」眉题，帮助定位当前所在位置 */
+  function groupInfoFor(key) {
+    var btn = key ? $('.tree-item-btn[data-tab-key="' + key + '"]') : null;
+    var g = btn && btn.closest('.tree-group');
+    if (g) {
+      var num = ($('.tree-group-num', g) || {}).textContent || '';
+      var label = $('.tree-group-label', g);
+      var spans = label ? label.querySelectorAll('span') : [];
+      var title = spans.length > 1 ? spans[spans.length - 1].textContent : '';
+      if (title) return (num ? String(num).padStart(2, '0') + ' · ' : '') + title;
+    }
+    try {
+      var meta = typeof findNavMeta === 'function' ? findNavMeta(key) : null;
+      if (meta && meta.groupTitle) {
+        var idx = (typeof NAV_TREE !== 'undefined') ? NAV_TREE.findIndex(function (x) { return x.title === meta.groupTitle; }) : -1;
+        return (idx >= 0 ? String(idx + 1).padStart(2, '0') + ' · ' : '') + meta.groupTitle;
+      }
+    } catch (e) {}
+    return '';
+  }
+  function markModule() {
+    var key = null;
+    try { key = typeof activeTabKey !== 'undefined' ? activeTabKey : null; } catch (e) {}
+    $$('.module[data-lx-group]').forEach(function (m) { m.removeAttribute('data-lx-group'); });
+    var active = $('.module.active');
+    if (!active || active.id === 'module-home') return;
+    var info = groupInfoFor(key);
+    if (info) active.setAttribute('data-lx-group', info);
+  }
+
+  /* 3. 首页：每个板块卡片内直达常用功能，减少层层点击 */
+  function buildHomeLinks() {
+    $$('.home-cards > .home-card[data-open-group]').forEach(function (card) {
+      var gid = card.getAttribute('data-open-group');
+      var items = $$('#sidebar-tree .tree-group[data-group-id="' + gid + '"] .tree-item-btn');
+      var old = $('.fw-lx-links', card); if (old) old.remove();
+      if (!items.length) return;
+      var box = document.createElement('div'); box.className = 'fw-lx-links';
+      var MAX = 3;
+      items.slice(0, MAX).forEach(function (it) {
+        var key = it.getAttribute('data-tab-key');
+        var b = document.createElement('button'); b.type = 'button';
+        var lblEl = it.querySelector('.fw-nav-label');
+        b.textContent = ((lblEl ? lblEl.textContent : it.textContent) || '').replace(/待建$/, '').trim(); b.title = b.textContent;
+        b.addEventListener('click', function (e) {
+          e.stopPropagation();
+          try { openWorkspaceTab(key); } catch (err) { it.click(); }
+        });
+        box.appendChild(b);
+      });
+      if (items.length > MAX) {
+        var more = document.createElement('button'); more.type = 'button'; more.className = 'more';
+        more.textContent = '更多 +' + (items.length - MAX);
+        box.appendChild(more); /* 不拦截冒泡：沿用卡片原有「展开该板块」行为 */
+      }
+      var content = $('.home-card-content', card) || card;
+      var enter = $('.btn-enter', content);
+      content.insertBefore(box, enter || null);
+    });
+  }
+
+  /* 4. 底栏：三段免责声明收进悬停浮层，常驻仅一行状态 */
+  function initFooter() {
+    var f = $('.suite-footer');
+    if (!f || $('.fw-lx-legal', f)) return;
+    var ps = $$(':scope > p', f).filter(function (p) { return p.id !== 'storage-mode-note'; });
+    if (!ps.length) return;
+    var pop = document.createElement('div'); pop.className = 'fw-lx-legal';
+    ps.forEach(function (p) { pop.appendChild(p); });
+    var tag = document.createElement('span'); tag.className = 'fw-lx-legal-btn'; tag.tabIndex = 0;
+    tag.textContent = 'ⓘ 免责声明与隐私';
+    f.insertBefore(tag, f.firstChild); f.appendChild(pop);
+  }
+
+  /* 搜索框占位文字过长会被截断，改为简短版本（快捷键提示仍在右侧） */
+  function tidySearch() {
+    var inp = $('#fw-command-input');
+    if (inp && inp.placeholder !== '搜索功能或单据') inp.placeholder = '搜索功能或单据';
+  }
+
+  var pending = false;
+  function schedule() { if (pending) return; pending = true; raf(function () { pending = false; markModule(); }); }
+
+  function boot() {
+    initRail(); initFooter(); tidySearch(); markModule(); buildHomeLinks();
+    var tabs = $('#workspace-tabs-list');
+    if (tabs) new MutationObserver(schedule).observe(tabs, { childList: true, subtree: true, attributes: true });
+    var wc = $('.workspace-content');
+    if (wc) new MutationObserver(schedule).observe(wc, { attributes: true, attributeFilter: ['class'], subtree: true });
+    var tree = $('#sidebar-tree');
+    if (tree) new MutationObserver(function () { raf(buildHomeLinks); }).observe(tree, { childList: true });
+    var cards = $('.home-cards');
+    if (cards) new MutationObserver(function () { if (!$('.fw-lx-links', cards)) raf(buildHomeLinks); }).observe(cards, { childList: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  window.addEventListener('load', function () { setTimeout(function () { initRail(); initFooter(); tidySearch(); buildHomeLinks(); markModule(); }, 400); });
+})();
+
+</script>
+<style id="fw-phase1-refine-style">
+/* Phase 1: 顶栏次要按钮柔化、首页快速上手条、3x3 卡片对齐、侧栏微徽标与模块定位副标题 */
+html body #suite-book-manage {
+  border-style: dashed !important;
+  border-color: rgba(120, 108, 94, 0.35) !important;
+  background: transparent !important;
+  color: var(--text-muted) !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+html body #suite-book-manage:hover {
+  border-style: solid !important;
+  border-color: var(--primary) !important;
+  color: var(--text-main) !important;
+  background: rgba(196, 98, 56, 0.05) !important;
+}
+
+/* 首页快速上手流程条 */
+html body .fw-onboard-strip {
+  margin: 0 0 22px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF6EE 100%);
+  border: 1px solid var(--lx-line, #E6DEC8);
+  box-shadow: var(--lx-shadow-sm, 0 2px 8px rgba(31,29,26,.04));
+}
+html body .fw-onboard-strip.is-collapsed .fw-onboard-steps { display: none; }
+html body .fw-onboard-strip.is-collapsed { padding: 12px 20px; }
+html body .fw-onboard-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+html body .fw-onboard-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13.5px;
+  color: var(--text-main);
+}
+html body .fw-onboard-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #FBEFE8;
+  color: #A4543C;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+html body .fw-onboard-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+html body .fw-onboard-toggle {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--lx-line, #E6DEC8);
+  background: #fff;
+  color: var(--text-muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+html body .fw-onboard-toggle:hover { color: var(--text-main); border-color: #C8B99E; }
+html body .fw-onboard-steps {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+html body .fw-onboard-step {
+  flex: 1 1 170px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--lx-line-soft, #ECE5D6);
+  background: #FFFFFF;
+  text-align: left;
+  cursor: pointer;
+  transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+html body .fw-onboard-step:hover {
+  transform: translateY(-1px);
+  border-color: #DFC0AD;
+  box-shadow: 0 4px 12px rgba(164, 84, 60, 0.08);
+}
+html body .fw-step-num {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #F7EFE5;
+  color: #9C4E35;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 12px/1 var(--font-sans);
+}
+html body .fw-step-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+html body .fw-step-body b { font-size: 13px; color: var(--text-main); font-weight: 600; }
+html body .fw-step-body small { font-size: 11.5px; color: var(--text-muted); }
+html body .fw-step-arrow { color: #B5A895; font-weight: 600; flex: none; }
+@media (max-width: 820px) {
+  html body .fw-step-arrow { display: none; }
+  html body .fw-onboard-step { flex: 1 1 calc(50% - 8px); }
+}
+
+/* 9 张首页卡片保持整齐 3x3，不拉通最后一张 */
+html body .home-cards > .home-card:last-child:nth-child(3n+1) { grid-column: auto !important; }
+html body .home-cards > .home-card[data-open-group="trade"] { --art: #C9D8DF; }
+html body .home-cards > .home-card[data-open-group="collab"] { --art: #D9D2E6; }
+
+/* 侧栏「协作 / 跨境」轻量徽标 */
+html body .tree-item-btn {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+html body .tree-item-btn .fw-nav-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1 1 auto;
+  text-align: left;
+}
+html body .fw-nav-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: .02em;
+}
+html body .fw-nav-badge.is-collab {
+  background: #EFEBF8;
+  color: #5B478A;
+  border: 1px solid #DDD4F0;
+}
+html body .fw-nav-badge.is-trade {
+  background: #E8F2F6;
+  color: #2D6278;
+  border: 1px solid #CBE0EA;
+}
+
+/* 易混淆配对模块的定位副标题 */
+html body .fw-module-role-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: #FAF6EE;
+  border: 1px solid #EAE1CE;
+  border-left: 3px solid #B86B4B;
+  color: #5C5146;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+html body .fw-module-role-hint strong {
+  color: #8C4429;
+  font-weight: 600;
+  flex: none;
+}
+
+/* 合同模板零代码交互样式升级 */
+html body #module-contract-ledger #cd-var-strip { display: none !important; }
+html body #module-contract-ledger .cd-tpl-btn-manage {
+  border-style: dashed !important;
+  background: transparent !important;
+  color: var(--text-muted) !important;
+}
+html body #module-contract-ledger .cd-tpl-btn-manage:hover {
+  border-style: solid !important;
+  color: var(--text-main) !important;
+}
+dialog.cd-tpl-studio { width: min(760px, 95vw) !important; }
+.cd-tpl-upload-friendly {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #FAF7F0;
+  border: 1px dashed #D8CEBC;
+}
+.cd-tpl-upload-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.cd-tpl-sample-btn {
+  height: 34px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  background: #fff !important;
+}
+.cd-tpl-editor-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.cd-tpl-mode-tabs {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: #F3EFE6;
+  border: 1px solid #E5DEC9;
+}
+.cd-tpl-mode-btn {
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #6B6258;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.cd-tpl-mode-btn.is-active {
+  background: #FFFFFF;
+  color: #1F1E1D;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+.cd-tpl-editor-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cd-tpl-linked-count {
+  font-size: 12px;
+  color: #7A7167;
+}
+.cd-tpl-detect-btn {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  border-color: #E2C5B5 !important;
+  background: #FFF7F2 !important;
+  color: #9A482B !important;
+}
+.cd-tpl-detect-btn:hover { background: #FDECE2 !important; }
+.cd-tpl-insert-friendly {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #FAF8F4;
+  border: 1px solid #EAE3D5;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cd-tpl-insert-tip { font-size: 12px; color: #756C62; }
+.cd-var-chip.cd-var-chip-zh {
+  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif) !important;
+  font-size: 12px !important;
+  padding: 4px 10px !important;
+  border-radius: 8px !important;
+  color: #4A433B !important;
+  background: #FFFFFF !important;
+  border: 1px solid #E2DACB !important;
+}
+.cd-var-chip.cd-var-chip-zh:hover {
+  border-color: #C97654 !important;
+  color: #9A482B !important;
+  background: #FFF6F0 !important;
+}
+.cd-var-chip.cd-var-chip-zh.is-linked {
+  background: #EEF7F1 !important;
+  border-color: #B8DCC4 !important;
+  color: #24663E !important;
+}
+.cd-tpl-preview-pane {
+  margin-top: 8px;
+  border: 1px solid #E5DFD2;
+  border-radius: 12px;
+  background: #F6F3EC;
+  padding: 12px;
+}
+.cd-tpl-preview-note {
+  font-size: 12px;
+  color: #756C62;
+  margin-bottom: 10px;
+}
+.cd-tpl-preview-sheet {
+  background: #FFFFFF;
+  border: 1px solid #E6E0D4;
+  border-radius: 8px;
+  padding: 20px 24px;
+  max-height: 320px;
+  overflow-y: auto;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #1F1E1D;
+}
+.cd-tpl-dlg-err.is-ok { color: #24663E !important; }
+</style>
+<script id="fw-phase1-refine-script">
+(function () {
+  'use strict';
+  var ONBOARD_KEY = 'fw-onboard-strip-collapsed';
+
+  function initOnboardStrip() {
+    var strip = document.getElementById('fw-onboard-strip');
+    var toggle = document.getElementById('fw-onboard-toggle');
+    if (!strip || strip.dataset.fwBound) return;
+    strip.dataset.fwBound = '1';
+
+    try {
+      if (localStorage.getItem(ONBOARD_KEY) === '1') {
+        strip.classList.add('is-collapsed');
+        if (toggle) {
+          toggle.textContent = '展开引导';
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      }
+    } catch (e) {}
+
+    if (toggle) {
+      toggle.addEventListener('click', function () {
+        var collapsed = strip.classList.toggle('is-collapsed');
+        toggle.textContent = collapsed ? '展开引导' : '收起引导';
+        toggle.setAttribute('aria-expanded', String(!collapsed));
+        try { localStorage.setItem(ONBOARD_KEY, collapsed ? '1' : '0'); } catch (e) {}
+      });
+    }
+
+    strip.querySelectorAll('[data-jump-tab]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-jump-tab');
+        if (key && typeof openWorkspaceTab === 'function') openWorkspaceTab(key);
+      });
+    });
+  }
+
+  var MODULE_HINTS = {
+    'module-accounting': '本地账套凭证复核、汇总与一键记账；多人团队审批流请使用「凭证审批与过账」',
+    'module-ops-expense': '本地费用报销录入与部门预算控制；员工自助填报与多人审批请使用「报销登记与审批」',
+    'module-ops-loans': '记录员工个人备用金、差旅借支及报销冲抵（企业对外贷款请使用「银行借款与筹资」）',
+    'module-financing': '记录企业对外银行贷款、授信额度与还本付息（员工个人借款请使用「员工借支与还款」）',
+    'module-ops-assets': '正式固定资产卡片建档并参与月度折旧；多人前置填报登记请使用「资产填报台账」',
+    'module-biz-inventory': '财务侧采购入库、加权平均成本核算与结转；仓库实物流水登记请使用「仓管台账」',
+    'module-biz-settlement': '按业务单据登记应收/应付发生与收付款核销；查看科目三栏余额请使用「往来明细与核销」',
+    'module-ar-subledger': '按往来科目与往来单位查询标准三栏明细账，与已记账凭证实时同步',
+    'module-cost': '自动生成损益结转凭证并执行账期结账；团队协作锁账与反结账请使用「账期锁定与解锁」'
+  };
+
+  function injectModuleHints() {
+    Object.keys(MODULE_HINTS).forEach(function (id) {
+      var mod = document.getElementById(id);
+      if (!mod || mod.querySelector('.fw-module-role-hint')) return;
+      var hint = document.createElement('div');
+      hint.className = 'fw-module-role-hint';
+      hint.innerHTML = '<strong>模块定位</strong><span>' + MODULE_HINTS[id] + '</span>';
+      var header = mod.querySelector('.module-header, .fw2-heading, header');
+      if (header && header.parentNode === mod) {
+        header.insertAdjacentElement('afterend', hint);
+      } else {
+        mod.insertBefore(hint, mod.firstChild);
+      }
+    });
+  }
+
+  function run() {
+    initOnboardStrip();
+    injectModuleHints();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+  window.addEventListener('load', function () { setTimeout(run, 300); });
+})();
+</script>
 </body>
 </html>
