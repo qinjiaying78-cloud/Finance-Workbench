@@ -1,0 +1,31 @@
+{
+  "version": "2026.1.0",
+  "effectiveDate": "2026-01-01",
+  "sourceNote": "居民个人测算。综合所得及经营所得按个人所得税法，预扣按国家税务总局公告2018年第61号，全年一次性奖金按财政部 税务总局公告2023年第30号。legacyRates 保留工作台原测算默认参数。",
+  "changelog": ["迁移原税务默认值并加入居民个人所得税表"],
+  "sources": [
+    "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_901ca8faba104739bbf54e22483e6079.html",
+    "https://12366.chinatax.gov.cn/bzds/069/069-5-5.html",
+    "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211524/content.html"
+  ],
+  "legacyRates": {
+    "vat": 13, "small": 1, "quarter": 300000, "city": 7, "education": 3, "localEducation": 2,
+    "corp": 25, "micro": 5, "basic": 5000, "social": [16, 8, 0.5, 0.2, 0.8], "disability": 1.5,
+    "stamp": {"买卖合同（购销）": 0.03, "借款合同": 0.005, "租赁合同": 0.1, "营业账簿": 0.025, "其他": 0.03},
+    "brackets": [[36000, 3], [144000, 10], [300000, 20], [420000, 25], [660000, 30], [960000, 35], [null, 45]]
+  },
+  "iit": {
+    "expenseThresholdCents": 400000,
+    "fixedExpenseCents": 80000,
+    "expenseRateBp": 2000,
+    "authorInclusionBp": 7000,
+    "authorRateBp": 2000,
+    "royaltyRateBp": 2000,
+    "dividendRateBp": 2000,
+    "bonusSeparateUntil": "2027-12-31",
+    "laborBrackets": [[2000000, 2000, 0], [5000000, 3000, 200000], [null, 4000, 700000]],
+    "annualBrackets": [[3600000, 300, 0], [14400000, 1000, 252000], [30000000, 2000, 1692000], [42000000, 2500, 3192000], [66000000, 3000, 5292000], [96000000, 3500, 8592000], [null, 4500, 18192000]],
+    "bonusBrackets": [[3600000, 300, 0], [14400000, 1000, 21000], [30000000, 2000, 141000], [42000000, 2500, 266000], [66000000, 3000, 441000], [96000000, 3500, 716000], [null, 4500, 1516000]],
+    "businessBrackets": [[3000000, 500, 0], [9000000, 1000, 150000], [30000000, 2000, 1050000], [50000000, 3000, 4050000], [null, 3500, 6550000]]
+  }
+}

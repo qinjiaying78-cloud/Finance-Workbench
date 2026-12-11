@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "build": 0,
+  "changelog": [
+    "顶栏新增应用更新提醒，可查看版本更新日志。",
+    "本地单文件模式支持先导出账套备份，再下载新版 index.html。"
+  ],
+  "downloadUrl": "../index.html"
+}
